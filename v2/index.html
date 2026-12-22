@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Kisan Bandhu">
 <title>Kisan Bandhu – Warangal agri store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700;8..60,800&family=Noto+Serif+Telugu:wght@400;600;700&display=swap">
 <style>
 
 body{margin:0}
@@ -94,7 +94,7 @@ body:has(.kb.dark){background:#0A100C}
 </template>
 <template id="tpl-ProductCard">
 
-<article style="width:100%;box-sizing:border-box;background:var(--card,#fff);border:1px solid var(--line,#E6DFCC);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;font-family:'Hind',system-ui,sans-serif;color:var(--ink,#1E2A22)">
+<article style="width:100%;box-sizing:border-box;background:var(--card,#fff);border:1px solid var(--line,#E6DFCC);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;font-family:'Source Serif 4','Noto Serif Telugu',Georgia,serif;color:var(--ink,#1E2A22)">
 <button onClick="{{p.open}}" aria-label="View {{p.name}}" style="border:0;padding:0;margin:0;background:transparent;text-align:left;display:flex;flex-direction:column;font-family:inherit;cursor:pointer;color:inherit">
 <div style="position:relative;width:100%">
 <dc-import name="ProductArt" kind="{{p.kind}}" color="{{p.color}}" label="{{p.short}}" img="{{p.img}}" view="{{ 0 }}" hint-size="100%,170px"></dc-import>
@@ -117,7 +117,7 @@ body:has(.kb.dark){background:#0A100C}
 </template>
 <template id="tpl-Main">
 
-<div class="kb {{themeCls}}" style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);font-family:'Hind',system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column">
+<div class="kb {{themeCls}}" style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);font-family:'Source Serif 4','Noto Serif Telugu',Georgia,serif;color:var(--ink);display:flex;flex-direction:column">
 
 <sc-if value="{{isCustomer}}" hint-placeholder-val="{{ true }}">
 <header style="height:60px;flex-shrink:0;display:flex;align-items:center;gap:2px;padding:0 6px;background:var(--hdr);color:#fff">
@@ -188,20 +188,23 @@ body:has(.kb.dark){background:#0A100C}
 </sc-if>
 
 <sc-if value="{{noSearch}}" hint-placeholder-val="{{ true }}">
-<div style="margin:12px 16px 0;padding:20px 16px;border-radius:18px;background:#1F5135;color:#fff;display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:700;color:#F2D27A;letter-spacing:.8px">KISAN BANDHU · AUTHORIZED DEALER, WARANGAL</span>
-<h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:700;color:#fff">The right medicine for your crop, from a dealer you know</h1>
-<p style="margin:0;font-size:16px;line-height:1.45;color:#E4EDE6">Company-sealed packs, ordered on your phone, delivered to your village.</p>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px">
-<button class="btn btn-accent" onClick="{{seeAll}}" style="font-size:16px;padding:0 10px">Shop all products</button>
-<a class="btn" href="{{mailHref}}" style="font-size:16px;padding:0 10px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Email us</a>
-</div>
-<div style="display:flex;flex-direction:column;gap:6px;margin-top:2px">
-<span style="display:flex;align-items:center;gap:8px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free delivery above ₹999</span>
-<span style="display:flex;align-items:center;gap:8px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Authorized company dealer</span>
-<span style="display:flex;align-items:center;gap:8px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pay by UPI or card</span>
+<section aria-label="Highlights" aria-roledescription="carousel" style="position:relative;margin:12px 16px 0;height:460px;border-radius:20px;overflow:hidden;background:#12301F">
+<sc-for list="{{slides}}" as="sl" hint-placeholder-count="1">
+<div aria-hidden="{{sl.hidden}}" style="position:absolute;inset:0;opacity:{{sl.op}};transition:opacity .9s ease;pointer-events:{{sl.pe}};background:{{sl.bg}}">
+<sc-if value="{{sl.isPhoto}}"><img src="{{sl.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{sl.isProduct}}"><img src="{{sl.img}}" alt="" style="position:absolute;left:14%;top:3%;width:72%;height:46%;object-fit:contain;mix-blend-mode:multiply;display:block"></sc-if>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:90px 18px 54px;background:{{sl.shade}};color:{{sl.fg}}">
+<span style="font-size:13px;font-weight:700;letter-spacing:1px;color:{{sl.kc}}">{{sl.kicker}}</span>
+<h2 style="margin:4px 0 8px;font-size:31px;line-height:1.08;font-weight:800;color:{{sl.fg}}">{{sl.title}}</h2>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.4;color:{{sl.fg}}">{{sl.sub}}</p>
+<button onClick="{{sl.go}}" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:{{sl.btnBg}};color:{{sl.btnFg}};font-size:16px;font-weight:700">{{sl.cta}}</button>
 </div>
 </div>
+</sc-for>
+<div style="position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center">
+<sc-for list="{{slides}}" as="sl" hint-placeholder-count="5"><button aria-label="Show slide {{sl.n}}" aria-current="{{sl.cur}}" onClick="{{sl.pick}}" style="width:34px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><span style="display:block;width:{{sl.dotW}}px;height:8px;border-radius:4px;background:{{sl.dotC}};transition:width .3s"></span></button></sc-for>
+</div>
+</section>
 
 <div style="padding:22px 16px 10px;display:flex;align-items:center;justify-content:space-between"><h2 class="h2">Farmer favourites</h2><button class="btn btn-ghost" onClick="{{seeAll}}" style="min-height:44px;padding:0 6px;font-size:16px">See best sellers</button></div>
 <div style="padding:0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
@@ -243,7 +246,7 @@ body:has(.kb.dark){background:#0A100C}
 <sc-for list="{{cropTiles}}" as="c" hint-placeholder-count="4">
 <button onClick="{{c.open}}" style="flex-shrink:0;width:140px;border:0;padding:0;background:transparent;display:flex;flex-direction:column;gap:6px;text-align:left">
 <span style="display:block;width:140px;height:150px;border-radius:16px;overflow:hidden;background:var(--soft)"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
-<span style="font-size:16px;font-weight:700;color:var(--ink);padding:0 2px">{{c.name}}</span>
+<span style="display:flex;flex-direction:column;padding:0 2px"><span style="font-size:16px;font-weight:700;color:var(--ink)">{{c.name}}</span><span lang="te" style="font-size:15px;color:var(--muted)">{{c.te}}</span></span>
 </button>
 </sc-for>
 </div>
@@ -262,19 +265,6 @@ body:has(.kb.dark){background:#0A100C}
 <span style="font-size:13px;color:var(--muted)">{{b.count}}</span>
 </button>
 </sc-for>
-</div>
-
-<div style="margin:24px 16px 0;padding:18px 16px;border-radius:18px;border:2px solid #F2B630;background:var(--warnBg);display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;font-weight:700;color:var(--warnInk);letter-spacing:.8px">NOT SURE WHAT TO BUY?</span>
-<h2 class="h2" style="font-size:22px">Talk to us before you spray</h2>
-<p style="margin:0;font-size:16px;line-height:1.45;color:var(--warnInk)">Wrong medicine wastes money and can harm the crop. Email us a photo and get the right product and dose.</p>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<a class="btn btn-primary" href="{{mailHref}}" style="font-size:16px;padding:0 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Email us</a>
-<button class="btn btn-outline" onClick="{{openHelp}}" style="font-size:16px;padding:0 10px">Send a photo</button>
-</div>
-<div style="display:flex;flex-direction:column;margin-top:2px">
-<sc-for list="{{quickLinks}}" as="q" hint-placeholder-count="3"><button onClick="{{q.go}}" style="min-height:48px;display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid #EBD9A4;background:transparent;padding:0 2px;font-size:16px;font-weight:600;color:var(--ink);text-align:left">{{q.label}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></sc-for>
-</div>
 </div>
 
 <div style="padding:24px 16px 10px"><h2 class="h2">Frequently asked questions</h2></div>
@@ -315,7 +305,7 @@ body:has(.kb.dark){background:#0A100C}
 <sc-for list="{{cropTiles}}" as="c" hint-placeholder-count="6">
 <button onClick="{{c.open}}" style="position:relative;display:block;width:100%;aspect-ratio:4 / 3;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--soft)">
 <img src="{{c.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-<span style="position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65));color:#fff;font-size:17px;font-weight:700;text-align:left">{{c.name}}</span>
+<span style="position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65));color:#fff;font-size:17px;font-weight:700;text-align:left">{{c.name}}<span lang="te" style="display:block;font-size:15px;font-weight:500">{{c.te}}</span></span>
 </button>
 </sc-for>
 </div>
@@ -412,7 +402,7 @@ body:has(.kb.dark){background:#0A100C}
 <sc-if value="{{cr.hasImg}}"><img src="{{cr.img}}" alt="{{cr.name}} field" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
 <sc-if value="{{cr.noImg}}"><div style="position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;padding:14px 18px;color:{{cr.color}};opacity:.85"><svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cr.d}}"/></svg></div></sc-if>
 <div style="position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff">
-<h1 style="margin:0;font-size:30px;line-height:1.1;font-weight:700;color:#fff">{{cr.name}}</h1>
+<h1 style="margin:0;font-size:30px;line-height:1.1;font-weight:700;color:#fff">{{cr.name}} <span lang="te" style="font-size:22px;font-weight:600">· {{cr.te}}</span></h1>
 <span style="font-size:15px;color:#fff">{{cr.sub}}</span>
 </div>
 </div>
@@ -429,6 +419,7 @@ body:has(.kb.dark){background:#0A100C}
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
 <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.4px;padding:2px 8px;border-radius:6px;background:{{x.tBg}};color:{{x.tFg}}">{{x.type}}</span>
 <span style="font-size:17px;font-weight:700;color:var(--ink)">{{x.name}}</span>
+<span lang="te" style="font-size:15px;font-weight:600;color:var(--ink2)">{{x.te}}</span>
 <span style="font-size:14px;line-height:1.4;color:var(--muted)">{{x.short}}</span>
 </span>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;opacity:.6"><path d="M9 5l7 7-7 7"/></svg>
@@ -451,7 +442,7 @@ body:has(.kb.dark){background:#0A100C}
 <span style="font-size:13px;font-weight:700;letter-spacing:.4px;padding:3px 10px;border-radius:7px;background:{{pb.tBg}};color:{{pb.tFg}}">{{pb.type}}</span>
 <button onClick="{{pb.openCrop}}" style="min-height:44px;display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:0 4px;font-size:15px;font-weight:600;color:var(--brandText)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pb.cropD}}"/></svg>{{pb.crop}}</button>
 </div>
-<h1 class="h1" style="font-size:26px">{{pb.name}}</h1>
+<div><h1 class="h1" style="font-size:26px">{{pb.name}}</h1><p lang="te" style="margin:4px 0 0;font-size:19px;font-weight:600;color:var(--ink2)">{{pb.te}}</p></div>
 <div style="padding:10px 14px;border-radius:12px;background:var(--warnBg);color:var(--warnInk);font-size:14px;line-height:1.4">Demo content. The shop will check this advice before farmers use it.</div>
 <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><h2 class="h2" style="font-size:18px">What you'll see</h2><p style="margin:0;font-size:16px;line-height:1.5;color:var(--ink2)">{{pb.symptoms}}</p></section>
 <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><h2 class="h2" style="font-size:18px">Why it happens</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px"><sc-for list="{{pb.causes}}" as="b" hint-placeholder-count="3"><li style="display:flex;gap:10px;font-size:16px;line-height:1.45;color:var(--ink2)"><span style="width:8px;height:8px;border-radius:4px;background:var(--brandText);margin-top:8px;flex-shrink:0"></span><span>{{b}}</span></li></sc-for></ul></section>
@@ -1025,7 +1016,7 @@ class Component extends DCLogic {
       loginStep: 'phone', loginPhone: '', loginOtp: '', loginErr: '', countdown: 0, loginReturn: 'account',
       addresses: [], tempAddr: null, selectedAddr: null,
       addrForm: this.blankAddr(''), addrErrs: {}, addrEditId: null, addrSave: true, addrCtx: 'account',
-      payment: 'upi', placing: false, checkoutErr: '', menuOpen: false, dark: this.loadTheme(), cropName: null, cropTab: 'problems', problemId: null,
+      payment: 'upi', placing: false, checkoutErr: '', menuOpen: false, dark: this.loadTheme(), cropName: null, cropTab: 'problems', problemId: null, slide: 0,
       orders: this.seedOrders(products), lastOrderId: null, trackId: null,
       helpCrop: '', helpStage: '', helpDesc: '', helpPhoto: false, helpErr: '', helpSent: false,
       toast: '',
@@ -1036,7 +1027,8 @@ class Component extends DCLogic {
     this.setSearchEl = (el) => { this.searchEl = el; };
   }
 
-  componentWillUnmount() { clearTimeout(this.tt); clearInterval(this.cd); clearTimeout(this.pt); }
+  componentDidMount() { this.sl = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.menuOpen && !s.search) this.setState(st => ({ slide: ((st.slide || 0) + 1) % 5 })); }, 3000); }
+  componentWillUnmount() { clearTimeout(this.tt); clearInterval(this.cd); clearTimeout(this.pt); clearInterval(this.sl); }
 
   // ---------- data ----------
   cats() {
@@ -1072,6 +1064,7 @@ class Component extends DCLogic {
     ];
   }
   cropList() {
+    const CTE = {"Paddy": "వరి", "Cotton": "పత్తి", "Chilli": "మిరప", "Maize": "మొక్కజొన్న", "Tomato": "టమాటా", "Groundnut": "వేరుశనగ", "Toor dal": "కంది", "Jowar": "జొన్న", "Bajra": "సజ్జ", "Ragi": "రాగి", "Black gram": "మినుము", "Green gram": "పెసర", "Bengal gram": "శనగ", "Castor": "ఆముదం", "Sesame": "నువ్వులు", "Sunflower": "పొద్దుతిరుగుడు", "Sugarcane": "చెరకు"};
     const L = 'M12 21V9M12 13c-2-1-4-3-4-6 2 1 4 3 4 6zM12 11c2-1 4-3 4-6-2 1-4 3-4 6z';
     const C = (name, img, color, d) => ({ name: name, img: img, color: color, d: d || L });
     return [
@@ -1092,7 +1085,7 @@ class Component extends DCLogic {
       C('Sesame', 'images/crop-sesame.jpg', '#6B6B5A'),
       C('Sunflower', 'images/crop-sunflower.jpg', '#B07A10'),
       C('Sugarcane', 'images/crop-sugarcane.jpg', '#4A7A3A')
-    ];
+    ].map(c => Object.assign(c, { te: CTE[c.name] || '' }));
   }
   seedProducts() {
     const S = (label, price, mrp, stock) => ({ label, price, mrp, stock });
@@ -1125,6 +1118,7 @@ class Component extends DCLogic {
     ];
   }
   problems() {
+    const PTE = {"pd-bph": "సుడిదోమ", "pd-blast": "అగ్గి తెగులు", "pd-sheath": "పాముపొడ తెగులు", "pd-weeds": "వరిలో కలుపు", "pd-nitrogen": "నత్రజని లోపం", "ct-pbw": "గులాబీ రంగు పురుగు", "ct-whitefly": "తెల్లదోమ", "ct-jassid": "పచ్చదోమ", "ct-reddening": "ఆకు ఎర్రబడటం", "ch-thrips": "తామర పురుగులు", "ch-leafcurl": "ఆకుముడత తెగులు", "ch-fruitrot": "కాయకుళ్ళు, కొమ్మ ఎండు తెగులు", "ch-borer": "కాయ తొలిచే పురుగు", "ch-flowerdrop": "పూత, పిందె రాలడం", "mz-faw": "కత్తెర పురుగు", "mz-rust": "తుప్పు తెగులు", "mz-weeds": "మొక్కజొన్నలో కలుపు", "mz-nitrogen": "నత్రజని లోపం", "tm-earlyblight": "ఆకుమాడు తెగులు (తొలి)", "tm-lateblight": "ఆకుమాడు తెగులు (చివరి)", "tm-borer": "కాయ తొలిచే పురుగు", "tm-ber": "కాయ అడుగు కుళ్ళు", "gn-tikka": "టిక్కా ఆకుమచ్చ తెగులు", "gn-leafminer": "ఆకుముడత పురుగు", "gn-weeds": "వేరుశనగలో కలుపు", "gn-pods": "కాయలు నిండకపోవడం", "td-podborer": "కాయ తొలిచే పురుగు", "td-wilt": "ఎండు తెగులు", "td-flowerdrop": "పూత రాలడం", "td-weeds": "కందిలో కలుపు", "jw-shootfly": "మొవ్వ ఈగ", "jw-leafspot": "ఆకుమచ్చ తెగులు", "jw-weeds": "జొన్నలో కలుపు", "bj-downy": "వెర్రి కంకి తెగులు", "bj-rust": "తుప్పు తెగులు", "bj-nitrogen": "నత్రజని లోపం", "rg-blast": "అగ్గి తెగులు", "rg-weeds": "రాగిలో కలుపు", "rg-nitrogen": "నత్రజని లోపం", "bg-ymv": "పల్లాకు తెగులు", "bg-mildew": "బూడిద తెగులు", "bg-weeds": "మినుములో కలుపు", "gg-ymv": "పల్లాకు తెగులు", "gg-mildew": "బూడిద తెగులు", "gg-podborer": "కాయ తొలిచే పురుగు", "bn-podborer": "శనగపచ్చ పురుగు", "bn-wilt": "ఎండు తెగులు", "bn-podset": "కాయలు తక్కువగా రావడం", "cs-semilooper": "దాసరి పురుగు", "cs-greymold": "బూజు తెగులు", "cs-wilt": "ఎండు తెగులు", "se-webber": "ఆకుచుట్టు, కాయ తొలిచే పురుగు", "se-phyllody": "వెర్రి తెగులు", "se-mildew": "బూడిద తెగులు", "sf-headborer": "పువ్వు తొలిచే పురుగు", "sf-leafspot": "ఆకుమచ్చ తెగులు", "sf-seedfill": "గింజ నిండకపోవడం", "sc-borer": "మొవ్వ తొలుచు పురుగు", "sc-termites": "చెదలు", "sc-weeds": "చెరకులో కలుపు"};
     const P = (id, crop, type, name, symptoms, causes, fix, products, prevent, img) => ({ id: id, crop: crop, type: type, name: name, symptoms: symptoms, causes: causes, fix: fix, products: products, prevent: prevent, img: img || '' });
     const ASK = 'Email the shop with a photo for the right product.';
     return [
@@ -1368,7 +1362,7 @@ class Component extends DCLogic {
         ['Wide spacing leaves open ground'],
         'Control broadleaf weeds early.', ['h2'],
         ['Intercrop or mulch with trash'])
-    ];
+    ].map(x => Object.assign(x, { te: PTE[x.id] || '' }));
   }
   blankAddr(phone) { return { name: '', phone: phone || '', village: '', mandal: '', district: 'Warangal', pincode: '', landmark: '' }; }
 
@@ -1638,7 +1632,7 @@ class Component extends DCLogic {
     const PR = this.problems();
     const TYPE = { Pest: ['#FBE3DC', '#8A2A12'], Disease: ['#E3EEF7', '#1D4566'], Deficiency: ['#FFF1CC', '#6E4A00'], Weed: ['#ECE6F7', '#46357F'] };
     const cropImg = {}; crops.forEach(c => { cropImg[c.name] = c.img; });
-    const probRow = (x) => ({ img: x.img || cropImg[x.crop] || '', id: x.id, name: x.name, crop: x.crop, type: x.type, tBg: TYPE[x.type][0], tFg: TYPE[x.type][1], short: x.symptoms.split('. ')[0].replace(/\.$/, '') + '.', open: () => self.openProblem(x.id) });
+    const probRow = (x) => ({ te: x.te || '', img: x.img || cropImg[x.crop] || '', id: x.id, name: x.name, crop: x.crop, type: x.type, tBg: TYPE[x.type][0], tFg: TYPE[x.type][1], short: x.symptoms.split('. ')[0].replace(/\.$/, '') + '.', open: () => self.openProblem(x.id) });
     const PILL = this.pills();
     const scr = s.screen;
     const isAdminScr = scr === 'admin';
@@ -1668,7 +1662,7 @@ class Component extends DCLogic {
       const cprods = P.filter(p => p.crops.indexOf(crMeta.name) >= 0).sort(byRank);
       const cprobs = PR.filter(x => x.crop === crMeta.name);
       const onP = s.cropTab === 'products';
-      cr = { name: crMeta.name, color: crMeta.color, d: crMeta.d, img: crMeta.img || '', hasImg: !!crMeta.img, noImg: !crMeta.img, bg: crMeta.color + '22',
+      cr = { te: crMeta.te || '', name: crMeta.name, color: crMeta.color, d: crMeta.d, img: crMeta.img || '', hasImg: !!crMeta.img, noImg: !crMeta.img, bg: crMeta.color + '22',
         sub: cprobs.length + ' common problems · ' + cprods.length + ' products',
         onProducts: onP, onProblems: !onP, prodCls: onP ? 'on' : '', probCls: onP ? '' : 'on', prodCount: cprods.length, probCount: cprobs.length,
         showProducts: () => self.setState({ cropTab: 'products' }), showProblems: () => self.setState({ cropTab: 'problems' }),
@@ -1679,7 +1673,7 @@ class Component extends DCLogic {
     if (pbx) {
       const fixP = pbx.products.map(id => pById[id]).filter(Boolean);
       const cm = crops.find(c => c.name === pbx.crop) || crops[0];
-      pb = { img: pbx.img || cm.img || '', name: pbx.name, crop: pbx.crop, type: pbx.type, tBg: TYPE[pbx.type][0], tFg: TYPE[pbx.type][1], symptoms: pbx.symptoms, causes: pbx.causes, fix: pbx.fix, prevent: pbx.prevent,
+      pb = { te: pbx.te || '', img: pbx.img || cm.img || '', name: pbx.name, crop: pbx.crop, type: pbx.type, tBg: TYPE[pbx.type][0], tFg: TYPE[pbx.type][1], symptoms: pbx.symptoms, causes: pbx.causes, fix: pbx.fix, prevent: pbx.prevent,
         products: fixP.map(card), hasProducts: fixP.length > 0, noProducts: fixP.length === 0, cropColor: cm.color, cropD: cm.d,
         openCrop: () => self.openCrop(pbx.crop, 'problems'),
         askHelp: () => self.go('help', { helpCrop: pbx.crop, helpDesc: 'Looks like ' + pbx.name + '. ', helpSent: false, helpErr: '' }),
@@ -1694,7 +1688,7 @@ class Component extends DCLogic {
 
     // home & categories
     const catTiles = cats.map(c => { const top = P.filter(p => p.cat === c.id && p.img).sort((a, b) => a.rank - b.rank)[0]; return { name: c.name, img: top ? top.img : '', d: c.d, color: c.color, tint: c.color + '1A', countLabel: P.filter(p => p.cat === c.id).length + ' products', open: () => self.openListing({ title: c.name, cat: c.id }) }; });
-    const cropTiles = crops.map(c => ({ name: c.name, d: c.d, color: c.color, tint: c.color + '1A', img: c.img || '', hasImg: !!c.img, noImg: !c.img, open: () => self.openCrop(c.name) }));
+    const cropTiles = crops.map(c => ({ te: c.te || '', name: c.name, d: c.d, color: c.color, tint: c.color + '1A', img: c.img || '', hasImg: !!c.img, noImg: !c.img, open: () => self.openCrop(c.name) }));
     const bestSellers = P.filter(p => !p.isNew).slice().sort(byRank).slice(0, 8).map(card);
     const trust = [
       { label: 'Genuine products', d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
@@ -1862,6 +1856,19 @@ class Component extends DCLogic {
     });
 
     const pad = (n) => (n < 10 ? '0' : '') + n;
+    const SL = [
+      { photo: true, img: 'images/crop-paddy.jpg', kicker: 'PADDY · వరి', title: 'Grow more paddy this season', sub: 'Seeds, nutrients and crop protection for every stage.', cta: 'Shop for paddy', go: () => self.openCrop('Paddy', 'products') },
+      { photo: true, img: 'images/d-paddy-grain.jpg', kicker: 'CROP DOCTOR', title: 'Dark spots on your paddy?', sub: 'See the signs of rice blast and how to stop it.', cta: 'Check the problem', go: () => self.openProblem('pd-blast') },
+      { photo: false, img: 'images/ipl-urea-45kg.jpg', kicker: 'FERTILIZERS', title: 'Feed your crop right', sub: 'Urea, Nano DAP, potash and more, delivered to your village.', cta: 'Shop fertilizers', go: () => self.openListing({ title: 'Fertilizers & Nutrients', cat: 'fert' }) },
+      { photo: true, img: 'images/d-tomato-blight.jpg', kicker: 'CROP DOCTOR', title: 'Yellow and black leaves on tomato?', sub: 'It may be early blight. Here is what to do.', cta: 'See the fix', go: () => self.openProblem('tm-earlyblight') },
+      { photo: true, img: 'images/crop-cotton.jpg', kicker: 'COTTON · పత్తి', title: 'Protect your cotton bolls', sub: 'Bollworm, whitefly and jassid control in one place.', cta: 'Shop for cotton', go: () => self.openCrop('Cotton', 'problems') }
+    ];
+    const cur = (s.slide || 0) % SL.length;
+    const slides = SL.map((x, i) => ({ n: i + 1, img: x.img, isPhoto: x.photo, isProduct: !x.photo, kicker: x.kicker, title: x.title, sub: x.sub, cta: x.cta, go: x.go,
+      op: i === cur ? 1 : 0, pe: i === cur ? 'auto' : 'none', hidden: i !== cur, cur: i === cur ? 'true' : undefined,
+      bg: x.photo ? '#12301F' : '#F4EBD3', shade: x.photo ? 'linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72) 45%)' : 'transparent',
+      fg: x.photo ? '#FFFFFF' : '#1E2A22', kc: x.photo ? '#F2D27A' : '#6E4A00', btnBg: x.photo ? '#FFFFFF' : '#1F5135', btnFg: x.photo ? '#1E2A22' : '#FFFFFF',
+      dotW: i === cur ? 22 : 8, dotC: i === cur ? '#F2B630' : 'rgba(255,255,255,.75)', pick: () => self.setState({ slide: i }) }));
     const soon = () => self.toast('Coming soon');
     const catNav = [['ins', 'Insecticides'], ['fung', 'Fungicides'], ['herb', 'Herbicides'], ['grow', 'Growth Promoters'], ['fert', 'Nutrients'], ['seed', 'Seeds']].map(x => ({ label: x[1], go: () => self.openListing({ title: catById[x[0]].name, cat: x[0] }) }))
       .concat([{ label: 'Crop help', go: () => self.go('help', { helpSent: false, helpErr: '' }) }, { label: 'Track order', go: () => self.nav('orders') }]);
@@ -1989,7 +1996,7 @@ class Component extends DCLogic {
       adminProducts: adminProducts, noAdminProducts: adminProducts.length === 0, newProduct: () => self.newProduct(),
       pf: pf, saveProduct: () => self.saveProduct(), cancelProduct: () => self.adminTabSet('products'),
       photoSoon: () => self.toast('Photo upload is coming soon'),
-      adminOrders: adminOrders,
+      adminOrders: adminOrders, slides: slides,
       catNav: catNav, favourites: favourites, pestChips: pestChips, brandTiles: brandTiles, faqs: faqs, quickLinks: quickLinks, footerLinks: footerLinks
     };
   }
