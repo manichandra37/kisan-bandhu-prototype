@@ -456,14 +456,7 @@ body:has(.kb.dark){background:#0A100C}
 </sc-if>
 <div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:12px">
 <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><h2 class="h2" style="font-size:18px">How to prevent it</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px"><sc-for list="{{pb.prevent}}" as="b" hint-placeholder-count="3"><li style="display:flex;gap:10px;font-size:16px;line-height:1.45;color:var(--ink2)"><span style="width:8px;height:8px;border-radius:4px;background:var(--brandText);margin-top:8px;flex-shrink:0"></span><span>{{b}}</span></li></sc-for></ul></section>
-<div style="padding:16px;border-radius:16px;border:2px solid #F2B630;background:var(--warnBg);display:flex;flex-direction:column;gap:10px">
-<h2 class="h2" style="font-size:18px">Not sure it's this problem?</h2>
-<p style="margin:0;font-size:15px;line-height:1.45;color:var(--warnInk)">Send the shop a photo of the affected plants and get the right advice.</p>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<button class="btn btn-primary" onClick="{{pb.askHelp}}" style="font-size:16px;padding:0 10px">Send a photo</button>
-<a class="btn btn-outline" href="{{pb.mailHref}}" style="font-size:16px;padding:0 10px">Email us</a>
-</div>
-</div>
+
 </div>
 </sc-if>
 
