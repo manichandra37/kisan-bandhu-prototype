@@ -216,9 +216,9 @@ body:has(.kb.dark){background:#0A100C}
 <div style="padding:24px 16px 10px"><h2 class="h2">Shop by category</h2></div>
 <div style="padding:0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
 <sc-for list="{{catTiles}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.open}}" class="card" style="min-height:110px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center">
-<span style="width:52px;height:52px;border-radius:26px;background:{{c.tint}};color:{{c.color}};display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg></span>
-<span style="font-size:14px;font-weight:600;line-height:1.2;color:var(--ink)">{{c.name}}</span>
+<button onClick="{{c.open}}" class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:center">
+<span style="display:block;width:100%;aspect-ratio:1 / 1;background:#fff;padding:6px;box-sizing:border-box"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+<span style="padding:8px 6px 10px;font-size:14px;font-weight:600;line-height:1.2;color:var(--ink)">{{c.name}}</span>
 </button>
 </sc-for>
 </div>
@@ -238,12 +238,12 @@ body:has(.kb.dark){background:#0A100C}
 
 <div style="margin:24px 0 0;padding:20px 0 18px;background:var(--soft)">
 <div style="padding:0 16px"><span style="font-size:13px;font-weight:700;color:var(--warnInk);letter-spacing:.8px">FIND THE RIGHT SOLUTION</span><h2 class="h2" style="margin-top:4px">Shop by crop or problem</h2></div>
-<div style="padding:14px 16px 8px;font-size:15px;font-weight:600;color:var(--ink2)">Popular crops</div>
+<div style="padding:14px 16px 8px;font-size:15px;font-weight:600;color:var(--ink2)">All crops</div>
 <div class="hscroll">
-<sc-for list="{{cropTiles}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.open}}" style="flex-shrink:0;width:76px;min-height:98px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0">
-<span style="width:64px;height:64px;border-radius:32px;background:var(--card);color:{{c.color}};border:2px solid {{c.color}};display:flex;overflow:hidden;align-items:center;justify-content:center"><sc-if value="{{c.hasImg}}"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{c.noImg}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg></sc-if></span>
-<span style="font-size:15px;font-weight:600;color:var(--ink)">{{c.name}}</span>
+<sc-for list="{{cropTiles}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.open}}" style="flex-shrink:0;width:140px;border:0;padding:0;background:transparent;display:flex;flex-direction:column;gap:6px;text-align:left">
+<span style="display:block;width:140px;height:150px;border-radius:16px;overflow:hidden;background:var(--soft)"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+<span style="font-size:16px;font-weight:700;color:var(--ink);padding:0 2px">{{c.name}}</span>
 </button>
 </sc-for>
 </div>
@@ -304,18 +304,18 @@ body:has(.kb.dark){background:#0A100C}
 <div style="padding:16px 16px 12px"><h1 class="h1">Categories</h1></div>
 <div style="padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <sc-for list="{{catTiles}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.open}}" class="card" style="min-height:124px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left">
-<span style="width:52px;height:52px;border-radius:26px;background:{{c.tint}};color:{{c.color}};display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg></span>
-<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700;line-height:1.2;color:var(--ink)">{{c.name}}</span><span style="font-size:14px;color:var(--muted)">{{c.countLabel}}</span></span>
+<button onClick="{{c.open}}" class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left">
+<span style="display:block;width:100%;aspect-ratio:4 / 3;background:#fff;padding:8px;box-sizing:border-box"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+<span style="display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px"><span style="font-size:17px;font-weight:700;line-height:1.2;color:var(--ink)">{{c.name}}</span><span style="font-size:14px;color:var(--muted)">{{c.countLabel}}</span></span>
 </button>
 </sc-for>
 </div>
 <div style="padding:24px 16px 10px"><h2 class="h2">Shop by crop</h2></div>
-<div style="padding:0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div style="padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <sc-for list="{{cropTiles}}" as="c" hint-placeholder-count="6">
-<button onClick="{{c.open}}" class="card" style="min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
-<span style="width:52px;height:52px;border-radius:26px;background:{{c.tint}};color:{{c.color}};display:flex;overflow:hidden;align-items:center;justify-content:center"><sc-if value="{{c.hasImg}}"><img src="{{c.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{c.noImg}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg></sc-if></span>
-<span style="font-size:15px;font-weight:600;color:var(--ink)">{{c.name}}</span>
+<button onClick="{{c.open}}" style="position:relative;display:block;width:100%;aspect-ratio:4 / 3;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--soft)">
+<img src="{{c.img}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65));color:#fff;font-size:17px;font-weight:700;text-align:left">{{c.name}}</span>
 </button>
 </sc-for>
 </div>
@@ -357,11 +357,11 @@ body:has(.kb.dark){background:#0A100C}
 <sc-if value="{{isProduct}}" hint-placeholder-val="{{ false }}">
 <div style="padding:12px 16px 0">
 <div class="card" style="position:relative;overflow:hidden">
-<dc-import name="ProductArt" kind="{{pd.kind}}" color="{{pd.color}}" label="{{pd.short}}" img="{{pd.img}}" view="{{pd.view}}" hint-size="100%,356px"></dc-import>
+<img src="{{pd.mainSrc}}" alt="{{pd.name}}" style="display:block;width:100%;aspect-ratio:1 / 1;object-fit:{{pd.mainFit}};background:#fff;transform:scale({{pd.mainZoom}});transform-origin:50% 40%">
 <sc-if value="{{pd.hasOff}}"><span class="badge-off" style="position:absolute;top:12px;left:12px;font-size:15px">{{pd.off}}</span></sc-if>
 </div>
 <div style="display:flex;gap:10px;margin-top:10px">
-<sc-for list="{{pd.thumbs}}" as="t" hint-placeholder-count="3"><button aria-label="Show image {{t.n}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="width:72px;height:72px;padding:0;border-radius:12px;overflow:hidden;border:3px solid {{t.border}};background:var(--card);flex-shrink:0"><dc-import name="ProductArt" kind="{{t.kind}}" color="{{t.color}}" label="{{t.short}}" img="{{t.img}}" view="{{t.view}}" hint-size="66px,66px"></dc-import></button></sc-for>
+<sc-for list="{{pd.thumbs}}" as="t" hint-placeholder-count="3"><button aria-label="Show image {{t.n}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="width:72px;height:72px;padding:0;border-radius:12px;overflow:hidden;border:3px solid {{t.border}};background:#fff;flex-shrink:0"><img src="{{t.src}}" alt="" style="display:block;width:100%;height:100%;object-fit:{{t.fit}};transform:scale({{t.zoom}});transform-origin:50% 40%"></button></sc-for>
 </div>
 <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">{{pd.brand}}</span>
@@ -424,7 +424,8 @@ body:has(.kb.dark){background:#0A100C}
 <p class="muted" style="margin:8px 16px 10px;font-size:15px;line-height:1.4">Tap a problem to see the signs, why it happens and how to fix it.</p>
 <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{cr.problems}}" as="x" hint-placeholder-count="4">
-<button onClick="{{x.open}}" class="card" style="text-align:left;padding:14px 12px 14px 16px;display:flex;align-items:center;gap:12px">
+<button onClick="{{x.open}}" class="card" style="text-align:left;padding:10px 10px 10px 10px;display:flex;align-items:center;gap:12px">
+<span style="width:84px;height:84px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--soft)"><img src="{{x.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
 <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.4px;padding:2px 8px;border-radius:6px;background:{{x.tBg}};color:{{x.tFg}}">{{x.type}}</span>
 <span style="font-size:17px;font-weight:700;color:var(--ink)">{{x.name}}</span>
@@ -444,6 +445,7 @@ body:has(.kb.dark){background:#0A100C}
 
 <!-- PROBLEM -->
 <sc-if value="{{isProblem}}" hint-placeholder-val="{{ false }}">
+<div style="height:210px;overflow:hidden;background:var(--soft)"><img src="{{pb.img}}" alt="{{pb.name}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
 <span style="font-size:13px;font-weight:700;letter-spacing:.4px;padding:3px 10px;border-radius:7px;background:{{pb.tBg}};color:{{pb.tFg}}">{{pb.type}}</span>
@@ -1047,16 +1049,6 @@ class Component extends DCLogic {
       { id: 'seed', name: 'Seeds', color: '#9A6A0C', kind: 'seed', d: 'M12 3c3 3 4 6 4 9a4 4 0 0 1-8 0c0-3 1-6 4-9zM12 9v8' }
     ];
   }
-  cropList() {
-    return [
-      { name: 'Paddy', img: 'images/crop-paddy.jpg', color: '#5E7D2B', d: 'M12 21V9M12 13c-2-1-4-3-4-6 2 1 4 3 4 6zM12 11c2-1 4-3 4-6-2 1-4 3-4 6zM12 17c-2-1-4-3-4-6 2 1 4 3 4 6zM12 15c2-1 4-3 4-6-2 1-4 3-4 6z' },
-      { name: 'Cotton', img: 'images/crop-cotton.jpg', color: '#4F5D75', d: 'M12 8a3 3 0 1 1 3 3 3 3 0 1 1-3 3 3 3 0 1 1-3-3 3 3 0 1 1 3-3zM12 14v7' },
-      { name: 'Chilli', img: 'images/crop-chilli.jpg', color: '#B5452B', d: 'M8 6c1-2 3-2 4 0M10 6c-3 1-4 5-3 9s4 6 9 6c-4-2-5-5-5-9 0-3 1-5-1-6z' },
-      { name: 'Maize', img: 'images/crop-maize.jpg', color: '#9A6A0C', d: 'M12 3c3 2 4 6 4 10s-2 8-4 8-4-4-4-8 1-8 4-10zM9 9h6M8.5 13h7M9 17h6' },
-      { name: 'Tomato', img: 'images/crop-tomato.jpg', color: '#B03A2E', d: 'M12 8c4 0 7 2.5 7 6.5S16 21 12 21s-7-2.5-7-6.5S8 8 12 8zM12 8V4M9 6l3 2 3-2' },
-      { name: 'Groundnut', img: 'images/crop-groundnut.jpg', color: '#8A5A2B', d: 'M12 3a4 4 0 0 1 4 4c0 1.5-1 2.5-1 3.5s1 2 1 3.5a4 4 0 0 1-8 0c0-1.5 1-2.5 1-3.5S8 8.5 8 7a4 4 0 0 1 4-4z' }
-    ];
-  }
   statuses() { return ['Placed', 'Packed', 'Shipped', 'Delivered']; }
   pills() { return [['#FFF1CC', '#6E4A00'], ['#E3EEF7', '#1D4566'], ['#ECE6F7', '#46357F'], ['#DDF0E3', '#1A5E33']]; }
   safetyFor(cat) {
@@ -1064,29 +1056,6 @@ class Component extends DCLogic {
     if (cat === 'seed') return 'Treated seed: not for eating or animal feed. Store in a cool, dry place. Keep away from children.';
     if (cat === 'grow') return 'Use only the dose on the label: too much can burn leaves or make flowers drop. Wear gloves while mixing. Keep away from children and animal feed.';
     return 'Wear gloves, mask and full sleeves while mixing and spraying. Do not spray against the wind. Keep away from children, food and animal feed. Wash hands and face after use. Do not reuse the empty container.';
-  }
-  seedProducts() {
-    const S = (label, price, mrp, stock) => ({ label, price, mrp, stock });
-    return [
-      { id: 'p1', name: 'Kisan Shield 17.8 SL', short: 'SHIELD', tech: 'Imidacloprid 17.8% SL', brand: 'AgroVeda', cat: 'ins', kind: 'bottle', color: '#B5452B', rank: 1, crops: ['Paddy', 'Cotton', 'Chilli'], pests: 'Brown plant hopper (BPH), aphids, jassids, whitefly, thrips.', dosage: 'Paddy: 50 ml per acre in 200 L water. Cotton and chilli: 40–50 ml per acre. Spray when pests first appear; repeat after 15 days if needed.', sizes: [S('100 ml', 185, 240, 42), S('250 ml', 430, 560, 30), S('500 ml', 820, 1050, 18), S('1 L', 1560, 1990, 6)] },
-      { id: 'p2', name: 'BollGuard 5 EC', short: 'BOLLGRD', tech: 'Lambda-cyhalothrin 5% EC', brand: 'Harit', cat: 'ins', kind: 'bottle', color: '#8C2F39', rank: 4, crops: ['Cotton', 'Chilli', 'Tomato'], pests: 'Bollworms, fruit borer, thrips and leaf-eating caterpillars.', dosage: '120–200 ml per acre in 200 L water. Spray in the evening for best results.', sizes: [S('100 ml', 160, 210, 25), S('250 ml', 360, 470, 22), S('500 ml', 690, 890, 12), S('1 L', 1290, 1650, 0)] },
-      { id: 'p3', name: 'Neem Gold 1500 ppm', short: 'NEEM', tech: 'Azadirachtin 0.15% EC (neem oil)', brand: 'Harit', cat: 'ins', kind: 'bottle', color: '#5E7D2B', rank: 6, crops: ['Paddy', 'Cotton', 'Chilli', 'Maize', 'Tomato', 'Groundnut'], pests: 'Sucking pests, leaf miner and early-stage caterpillars. Gentle on friendly insects.', dosage: '1–2 L per acre (5 ml per litre of water). Mix well; spray every 7–10 days.', sizes: [S('250 ml', 210, 260, 40), S('500 ml', 390, 480, 35), S('1 L', 720, 890, 20)] },
-      { id: 'p4', name: 'LeafCare 75 WP', short: 'LEAFCARE', tech: 'Mancozeb 75% WP', brand: 'GreenRoot', cat: 'fung', kind: 'packet', color: '#2F6E8E', rank: 5, crops: ['Chilli', 'Tomato', 'Groundnut', 'Paddy'], pests: 'Early and late blight, leaf spot, downy mildew, tikka disease.', dosage: '600–800 g per acre in 200 L water (2.5 g per litre). Repeat every 10–12 days in wet weather.', sizes: [S('250 g', 190, 240, 33), S('500 g', 350, 440, 27), S('1 kg', 640, 800, 15)] },
-      { id: 'p5', name: 'BlastStop 75 WP', short: 'BLAST', tech: 'Tricyclazole 75% WP', brand: 'AgroVeda', cat: 'fung', kind: 'packet', color: '#24557A', rank: 7, crops: ['Paddy'], pests: 'Rice blast (leaf blast and neck blast).', dosage: '120 g per acre in 200 L water. First spray at tillering, second at panicle emergence.', sizes: [S('60 g', 165, 210, 28), S('120 g', 310, 390, 24), S('250 g', 590, 740, 9)] },
-      { id: 'p6', name: 'WeedClear 41 SL', short: 'WEEDCLR', tech: 'Glyphosate 41% SL', brand: 'Harit', cat: 'herb', kind: 'bottle', color: '#7A5A1E', rank: 8, crops: ['Cotton', 'Maize'], pests: 'Grasses, broadleaf weeds and parthenium on bunds and before sowing.', dosage: '1 L per acre in 150–200 L water. Use only before sowing or on bunds; never spray on a standing crop.', sizes: [S('500 ml', 290, 360, 30), S('1 L', 520, 650, 24)] },
-      { id: 'p7', name: 'PaddyKlean 10 SC', short: 'PKLEAN', tech: 'Bispyribac-sodium 10% SC', brand: 'GreenRoot', cat: 'herb', kind: 'bottle', color: '#946B1E', rank: 3, crops: ['Paddy'], pests: 'Barnyard grass, sedges and broadleaf weeds in paddy.', dosage: '80–100 ml per acre in 150 L water, 15–25 days after transplanting. Drain the field before spraying.', sizes: [S('100 ml', 310, 390, 36), S('250 ml', 720, 900, 14)] },
-      { id: 'p8', name: 'IPL Granular Urea (Neem Coated)', short: 'UREA', tech: 'Nitrogen 46% · neem coated', brand: 'IPL', cat: 'fert', kind: 'bag', color: '#2E7D4F', img: 'images/ipl-urea-45kg.jpg', rank: 2, crops: ['Paddy', 'Cotton', 'Maize', 'Chilli'], pests: 'Nitrogen for green, leafy growth (not a pest product).', dosage: 'Usually applied in 2–3 split doses on moist soil, not in standing water. Ask the shop for the right amount per acre for your crop.', sizes: [S('45 kg', 266.5, 266.5, 120)] },
-      { id: 'p9', name: 'AlgoPlus All Purpose Liquid Fertilizer', short: 'ALGOPLUS', tech: 'N 6 · P 6 · K 6 with micronutrients', brand: 'AlgoPlus', cat: 'fert', kind: 'bottle', color: '#3B8A5E', img: 'images/algoplus-all-purpose.jpg', rank: 2.5, crops: ['Chilli', 'Tomato', 'Cotton', 'Groundnut'], pests: 'Balanced liquid nutrition for steady growth (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop and soil.', sizes: [S('2 L', 690, 850, 25)] },
-      { id: 'p10', name: 'Potash-Activa (Potash Mobilizing Bacteria)', short: 'ACTIVA', tech: 'Liquid bio-fertilizer', brand: 'International Panaacea', cat: 'fert', kind: 'bottle', color: '#4A7C59', img: 'images/potash-activa.jpg', rank: 9, crops: ['Paddy', 'Cotton', 'Chilli', 'Maize', 'Tomato', 'Groundnut'], pests: 'Helps roots take up potash already in the soil (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop and soil.', sizes: [S('1 L', 450, 520, 18)] },
-      { id: 'p14', name: 'IPL Nano DAP (Liquid)', short: 'NANO DAP', tech: 'Nano di-ammonium phosphate · 8:16:0', brand: 'IPL', cat: 'fert', kind: 'bottle', color: '#B07A10', img: 'images/ipl-nano-dap.jpg', rank: 2.2, crops: ['Paddy', 'Cotton', 'Maize', 'Chilli', 'Groundnut', 'Tomato'], pests: 'Phosphorus and nitrogen for early root and shoot growth (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop and soil.', sizes: [S('500 ml', 600, 600, 40)] },
-      { id: 'p15', name: 'IES Earth Potash', short: 'POTASH', tech: 'Potassium thiosulphate 48.5% w/v · liquid', brand: 'Indian Earth Supplements', cat: 'fert', kind: 'bottle', color: '#8A5A2B', img: 'images/ies-earth-potash.jpg', rank: 4.5, crops: ['Chilli', 'Tomato', 'Cotton', 'Paddy', 'Groundnut'], pests: 'Potash for fruit size, colour and grain filling (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop and soil.', sizes: [S('1 L', 520, 620, 22)] },
-      { id: 'p16', name: 'Espoma Organic Tomato-tone', short: 'TOMATO', tech: 'Organic tomato and vegetable food with calcium', brand: 'Espoma', cat: 'fert', kind: 'bag', color: '#C0392B', img: 'images/espoma-tomato-tone.jpg', rank: 13, crops: ['Tomato', 'Chilli'], pests: 'Organic plant food for vegetables (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop and soil.', sizes: [S('1.8 kg', 1450, 1650, 5)] },
-      { id: 'p11', name: 'SuryaRed F1 Chilli Seeds', short: 'CHILLI', tech: 'Hybrid chilli · high pungency', brand: 'Sri Sai Seeds', cat: 'seed', kind: 'seed', color: '#B23A1E', rank: 10, crops: ['Chilli'], pests: 'Not applicable: seed variety.', dosage: 'Seed rate: 80–100 g per acre. Raise a nursery and transplant at 35–40 days.', sizes: [S('10 g', 650, 750, 40), S('50 g', 3100, 3500, 12)] },
-      { id: 'p12', name: 'GoldCob 9 Hybrid Maize Seeds', short: 'MAIZE', tech: 'Hybrid maize · 110–120 days', brand: 'Sri Sai Seeds', cat: 'seed', kind: 'seed', color: '#B07A10', rank: 11, crops: ['Maize'], pests: 'Not applicable: seed variety.', dosage: 'Seed rate: 8 kg per acre (two packs). Spacing 60 × 20 cm.', sizes: [S('4 kg', 1750, 2100, 8)] },
-      { id: 'g1', name: 'Seaweed Growth Booster (Sample)', short: 'SEAWEED', tech: 'Seaweed extract · liquid', brand: 'Sample brand', cat: 'grow', kind: 'bottle', color: '#2F6E5E', rank: 6.5, crops: ['Paddy', 'Cotton', 'Chilli', 'Maize', 'Tomato', 'Groundnut'], pests: 'Better roots, flowering and fruit set (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop.', sizes: [S('250 ml', 280, 340, 30), S('500 ml', 520, 620, 20)] },
-      { id: 'g2', name: 'Humic Acid 12% (Sample)', short: 'HUMIC', tech: 'Humic and fulvic acids · liquid', brand: 'Sample brand', cat: 'grow', kind: 'bottle', color: '#5B3A1E', rank: 8.5, crops: ['Paddy', 'Cotton', 'Chilli', 'Maize', 'Groundnut'], pests: 'Improves soil and root growth (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop.', sizes: [S('1 L', 420, 520, 25)] },
-      { id: 'g3', name: 'Flowering Booster (Sample)', short: 'FLOWER', tech: 'Plant growth regulator', brand: 'Sample brand', cat: 'grow', kind: 'bottle', color: '#7A4FA0', rank: 9.5, crops: ['Chilli', 'Tomato', 'Cotton', 'Groundnut'], pests: 'Helps reduce flower and fruit drop (not a pest product).', dosage: 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop.', sizes: [S('100 ml', 180, 220, 40)] }
-    ];
   }
   seedOrders(P) {
     const by = {}; P.forEach(p => { by[p.id] = p; });
@@ -1097,122 +1066,308 @@ class Component extends DCLogic {
       return { id, mine: false, customer: cust, phone, village, mandal, district, pincode, landmark: '', items: its, subtotal, delivery, total: subtotal + delivery, payment, status, placedAt: Date.now() - minsAgo * 60000 };
     };
     return [
-      mk('KB482017', 'Ramesh Yadav', '9849012345', 'Atmakur', 'Atmakur', 'Hanamkonda', '506342', [['p9', 0, 2], ['p1', 1, 1]], 1, 35, 'UPI'),
+      mk('KB482017', 'Ramesh Yadav', '9849012345', 'Atmakur', 'Atmakur', 'Hanamkonda', '506342', [['p9', 0, 2], ['i1', 0, 1]], 1, 35, 'UPI'),
       mk('KB482011', 'Lakshmi Bai', '9701234567', 'Parkal', 'Parkal', 'Hanamkonda', '506164', [['p8', 0, 4]], 0, 18, 'UPI'),
       mk('KB481960', 'Srinivas Reddy', '9912345678', 'Narsampet', 'Narsampet', 'Warangal', '506132', [['p12', 0, 1]], 3, 60 * 26, 'Card')
     ];
   }
+  cropList() {
+    const L = 'M12 21V9M12 13c-2-1-4-3-4-6 2 1 4 3 4 6zM12 11c2-1 4-3 4-6-2 1-4 3-4 6z';
+    const C = (name, img, color, d) => ({ name: name, img: img, color: color, d: d || L });
+    return [
+      C('Paddy', 'images/crop-paddy.jpg', '#5E7D2B'),
+      C('Cotton', 'images/crop-cotton.jpg', '#4F5D75'),
+      C('Chilli', 'images/crop-chilli.jpg', '#B5452B'),
+      C('Maize', 'images/crop-maize.jpg', '#9A6A0C'),
+      C('Tomato', 'images/crop-tomato.jpg', '#B03A2E'),
+      C('Groundnut', 'images/crop-groundnut.jpg', '#8A5A2B'),
+      C('Toor dal', 'images/crop-toor-dal.jpg', '#7A4A2A'),
+      C('Jowar', 'images/crop-jowar.jpg', '#7D6B1E'),
+      C('Bajra', 'images/crop-bajra.jpg', '#6B6B3A'),
+      C('Ragi', 'images/crop-ragi.jpg', '#7A3B3B'),
+      C('Black gram', 'images/crop-black-gram.jpg', '#3A3A3A'),
+      C('Green gram', 'images/crop-green-gram.jpg', '#3E7A3E'),
+      C('Bengal gram', 'images/crop-bengal-gram.jpg', '#8A7A3A'),
+      C('Castor', 'images/crop-castor.jpg', '#8A2A3A'),
+      C('Sesame', 'images/crop-sesame.jpg', '#6B6B5A'),
+      C('Sunflower', 'images/crop-sunflower.jpg', '#B07A10'),
+      C('Sugarcane', 'images/crop-sugarcane.jpg', '#4A7A3A')
+    ];
+  }
+  seedProducts() {
+    const S = (label, price, mrp, stock) => ({ label, price, mrp, stock });
+    const D = 'Follow the dosage printed on the pack, or email the shop for the right amount for your crop.';
+    const ALL = ['Paddy', 'Cotton', 'Chilli', 'Maize', 'Tomato', 'Groundnut', 'Toor dal', 'Jowar', 'Bajra', 'Ragi', 'Black gram', 'Green gram', 'Bengal gram', 'Castor', 'Sesame', 'Sunflower', 'Sugarcane'];
+    const HEX = ['Paddy', 'Groundnut', 'Chilli', 'Maize', 'Jowar', 'Black gram', 'Green gram', 'Sunflower', 'Sesame', 'Tomato'];
+    return [
+      { id: 'i1', name: 'IPL-Tez', short: 'TEZ', tech: 'Chlorpyriphos 16% + Alphacypermethrin 1% EC', brand: 'India Pesticides Ltd', cat: 'ins', kind: 'bottle', color: '#B5452B', img: 'images/ipl-tez.jpg', rank: 1, crops: ['Paddy', 'Cotton', 'Chilli', 'Groundnut', 'Toor dal', 'Castor', 'Sesame', 'Sugarcane'], pests: 'Stem borer, leaf folder, bollworms, semilooper, termites and other chewing pests.', dosage: D, sizes: [S('250 ml', 320, 380, 30), S('500 ml', 590, 700, 22), S('1 L', 1120, 1340, 6)] },
+      { id: 'i2', name: 'IPL-Extra Support', short: 'EXTRA', tech: 'Indoxacarb 14.5% + Acetamiprid 7.7% SC', brand: 'India Pesticides Ltd', cat: 'ins', kind: 'bottle', color: '#2F6E8E', img: 'images/ipl-extra-support.jpg', rank: 1.5, crops: ['Paddy', 'Cotton', 'Chilli', 'Tomato', 'Groundnut', 'Toor dal', 'Black gram', 'Green gram', 'Bengal gram', 'Sesame', 'Sunflower'], pests: 'Bollworms, pod borers, fruit borers and sucking pests such as jassids, aphids, whitefly and thrips.', dosage: D, sizes: [S('100 ml', 390, 460, 28), S('200 ml', 740, 880, 16)] },
+      { id: 'h1', name: 'IPL Trisol 70 WG', short: 'TRISOL', tech: 'Imazethapyr 70% WG', brand: 'India Pesticides Ltd', cat: 'herb', kind: 'packet', color: '#3E7A3E', img: 'images/ipl-trisol.jpg', rank: 4, crops: ['Groundnut', 'Toor dal', 'Black gram', 'Green gram'], pests: 'Grass and broadleaf weeds in groundnut and pulse crops.', dosage: D, sizes: [S('50 g', 420, 500, 25), S('100 g', 800, 950, 15)] },
+      { id: 'h2', name: 'IPL Eco Plus', short: 'ECO', tech: '2,4-D Amine Salt 58% SL', brand: 'India Pesticides Ltd', cat: 'herb', kind: 'bottle', color: '#7A5A1E', img: 'images/ipl-eco-plus.jpg', rank: 3, crops: ['Paddy', 'Maize', 'Jowar', 'Bajra', 'Ragi', 'Sugarcane'], pests: 'Broadleaf weeds and sedges in paddy, maize, millets and sugarcane.', dosage: D, sizes: [S('500 ml', 230, 280, 30), S('1 L', 420, 500, 25)] },
+      { id: 'h3', name: 'Bayer Mateno More', short: 'MATENO', tech: 'Selective herbicide for wheat', brand: 'Bayer', cat: 'herb', kind: 'bottle', color: '#B07A10', img: 'images/mateno-more.jpg', rank: 12, crops: [], pests: 'Grass and broadleaf weeds in wheat.', dosage: D, sizes: [S('500 ml', 1450, 1650, 8)] },
+      { id: 'h4', name: 'IPL Safer', short: 'SAFER', tech: 'Oxyfluorfen 23.5% EC', brand: 'India Pesticides Ltd', cat: 'herb', kind: 'bottle', color: '#946B1E', img: 'images/ipl-safer.jpg', rank: 6, crops: ['Paddy', 'Groundnut'], pests: 'Weeds before they come up (pre-emergence) in transplanted paddy and groundnut.', dosage: D, sizes: [S('100 ml', 190, 230, 30), S('500 ml', 820, 980, 12)] },
+      { id: 'f1', name: 'Sun Hexaconaz', short: 'HEXACONAZ', tech: 'Hexaconazole 5% EC · systemic fungicide', brand: 'Sunshine', cat: 'fung', kind: 'bottle', color: '#2F6E5E', img: 'images/sun-hexaconaz.jpg', rank: 2, crops: HEX, pests: 'Sheath blight, powdery mildew, tikka leaf spot and rust.', dosage: D, sizes: [S('250 ml', 210, 260, 33), S('500 ml', 390, 480, 27), S('1 L', 720, 890, 9)] },
+      { id: 'f2', name: 'Ratna Hexagon', short: 'HEXAGON', tech: 'Hexaconazole 75% WG · systemic fungicide', brand: 'Ratnakar India', cat: 'fung', kind: 'packet', color: '#24557A', img: 'images/ratna-hexagon.jpg', rank: 5, crops: HEX, pests: 'Sheath blight, powdery mildew, tikka leaf spot and rust.', dosage: D, sizes: [S('100 g', 360, 430, 24), S('250 g', 850, 1000, 12)] },
+      { id: 'f3', name: 'Parijat Indazole', short: 'INDAZOLE', tech: 'Tebuconazole 25.9% EC · systemic fungicide', brand: 'Parijat Industries', cat: 'fung', kind: 'bottle', color: '#B07A10', img: 'images/parijat-indazole.jpg', rank: 2.8, crops: ['Paddy', 'Groundnut', 'Chilli', 'Tomato', 'Maize', 'Jowar', 'Bajra', 'Ragi', 'Bengal gram', 'Sunflower'], pests: 'Blast, rust, leaf spots, fruit rot and sheath blight.', dosage: D, sizes: [S('250 ml', 380, 450, 20), S('500 ml', 720, 860, 14), S('1 L', 1380, 1650, 7)] },
+      { id: 'gp1', name: 'Super Power', short: 'SUPER', tech: 'Humic acid + amino acid + seaweed + folic acid', brand: 'Indian Crop Care', cat: 'grow', kind: 'bottle', color: '#3E7A3E', img: 'images/super-power.jpg', rank: 3.5, crops: ALL, pests: 'Better roots, greener leaves, more flowers and fruit set (not a pest product).', dosage: D, sizes: [S('1 L', 450, 550, 30)] },
+      { id: 'gp2', name: 'JET', short: 'JET', tech: 'Nitrobenzene 35% EW · flowering stimulant', brand: 'Shree Ram Agro India', cat: 'grow', kind: 'bottle', color: '#B5452B', img: 'images/jet.jpg', rank: 4.2, crops: ['Chilli', 'Tomato', 'Cotton', 'Groundnut', 'Toor dal', 'Black gram', 'Green gram', 'Bengal gram', 'Sunflower', 'Sesame', 'Castor'], pests: 'More flowers and less flower drop (not a pest product).', dosage: D, sizes: [S('1 L', 520, 640, 24)] },
+      { id: 'gp3', name: 'Plant Growth Promoter (Sample)', short: 'PGP', tech: 'Calcium, NPK and zinc nutrient mix', brand: 'Sample brand', cat: 'grow', kind: 'bottle', color: '#6B4FA0', img: 'images/plant-growth-promoter.jpg', rank: 9, crops: ALL, pests: 'General growth and nutrient uptake (not a pest product).', dosage: D, sizes: [S('250 ml', 260, 320, 40)] },
+      { id: 'gp4', name: 'Ponalab Raheel', short: 'RAHEEL', tech: 'Plant growth promoter · liquid', brand: 'Ponalab', cat: 'grow', kind: 'bottle', color: '#8A5A2B', img: 'images/raheel.jpg', rank: 8, crops: ALL, pests: 'Supports healthy growth and yield (not a pest product).', dosage: D, sizes: [S('5 L', 1650, 1950, 10)] },
+      { id: 'gp5', name: 'Nakul INDO-7', short: 'INDO-7', tech: 'Plant growth promoter · liquid', brand: 'Nakul Agriwin India', cat: 'grow', kind: 'bottle', color: '#2F3E8E', img: 'images/indo-7.jpg', rank: 7, crops: ['Tomato', 'Paddy', 'Chilli'], pests: 'Supports flowering and fruit quality (not a pest product).', dosage: D, sizes: [S('250 ml', 340, 400, 26)] },
+      { id: 'p8', name: 'IPL Granular Urea (Neem Coated)', short: 'UREA', tech: 'Nitrogen 46% · neem coated', brand: 'IPL', cat: 'fert', kind: 'bag', color: '#2E7D4F', img: 'images/ipl-urea-45kg.jpg', rank: 2, crops: ['Paddy', 'Cotton', 'Maize', 'Chilli', 'Jowar', 'Bajra', 'Ragi', 'Sugarcane', 'Sunflower', 'Castor'], pests: 'Nitrogen for green, leafy growth (not a pest product).', dosage: 'Usually applied in 2–3 split doses on moist soil, not in standing water. Ask the shop for the right amount per acre for your crop.', sizes: [S('45 kg', 266.5, 266.5, 120)] },
+      { id: 'p9', name: 'AlgoPlus All Purpose Liquid Fertilizer', short: 'ALGOPLUS', tech: 'N 6 · P 6 · K 6 with micronutrients', brand: 'AlgoPlus', cat: 'fert', kind: 'bottle', color: '#3B8A5E', img: 'images/algoplus-all-purpose.jpg', rank: 2.5, crops: ['Chilli', 'Tomato', 'Cotton', 'Groundnut', 'Sunflower', 'Sesame'], pests: 'Balanced liquid nutrition for steady growth (not a pest product).', dosage: D, sizes: [S('2 L', 690, 850, 25)] },
+      { id: 'p10', name: 'Potash-Activa (Potash Mobilizing Bacteria)', short: 'ACTIVA', tech: 'Liquid bio-fertilizer', brand: 'International Panaacea', cat: 'fert', kind: 'bottle', color: '#4A7C59', img: 'images/potash-activa.jpg', rank: 9, crops: ALL, pests: 'Helps roots take up potash already in the soil (not a pest product).', dosage: D, sizes: [S('1 L', 450, 520, 18)] },
+      { id: 'p14', name: 'IPL Nano DAP (Liquid)', short: 'NANO DAP', tech: 'Nano di-ammonium phosphate · 8:16:0', brand: 'IPL', cat: 'fert', kind: 'bottle', color: '#B07A10', img: 'images/ipl-nano-dap.jpg', rank: 2.2, crops: ALL, pests: 'Phosphorus and nitrogen for early root and shoot growth (not a pest product).', dosage: D, sizes: [S('500 ml', 600, 600, 40)] },
+      { id: 'p15', name: 'IES Earth Potash', short: 'POTASH', tech: 'Potassium thiosulphate 48.5% w/v · liquid', brand: 'Indian Earth Supplements', cat: 'fert', kind: 'bottle', color: '#8A5A2B', img: 'images/ies-earth-potash.jpg', rank: 4.5, crops: ['Chilli', 'Tomato', 'Cotton', 'Paddy', 'Groundnut', 'Maize', 'Sugarcane', 'Sunflower', 'Castor', 'Bengal gram'], pests: 'Potash for fruit size, colour and grain filling (not a pest product).', dosage: D, sizes: [S('1 L', 520, 620, 22)] },
+      { id: 'p16', name: 'Espoma Organic Tomato-tone', short: 'TOMATO', tech: 'Organic tomato and vegetable food with calcium', brand: 'Espoma', cat: 'fert', kind: 'bag', color: '#C0392B', img: 'images/espoma-tomato-tone.jpg', rank: 13, crops: ['Tomato', 'Chilli'], pests: 'Organic plant food for vegetables (not a pest product).', dosage: D, sizes: [S('1.8 kg', 1450, 1650, 5)] },
+      { id: 'p11', name: 'SuryaRed F1 Chilli Seeds', short: 'CHILLI', tech: 'Hybrid chilli · high pungency', brand: 'Sri Sai Seeds', cat: 'seed', kind: 'seed', color: '#B23A1E', img: 'images/crop-chilli.jpg', rank: 10, crops: ['Chilli'], pests: 'Not applicable: seed variety.', dosage: 'Seed rate: 80–100 g per acre. Raise a nursery and transplant at 35–40 days.', sizes: [S('10 g', 650, 750, 40), S('50 g', 3100, 3500, 12)] },
+      { id: 'p12', name: 'GoldCob 9 Hybrid Maize Seeds', short: 'MAIZE', tech: 'Hybrid maize · 110–120 days', brand: 'Sri Sai Seeds', cat: 'seed', kind: 'seed', color: '#B07A10', img: 'images/crop-maize.jpg', rank: 11, crops: ['Maize'], pests: 'Not applicable: seed variety.', dosage: 'Seed rate: 8 kg per acre (two packs). Spacing 60 × 20 cm.', sizes: [S('4 kg', 1750, 2100, 8)] }
+    ];
+  }
   problems() {
-    const P = (id, crop, type, name, symptoms, causes, fix, products, prevent) => ({ id: id, crop: crop, type: type, name: name, symptoms: symptoms, causes: causes, fix: fix, products: products, prevent: prevent });
+    const P = (id, crop, type, name, symptoms, causes, fix, products, prevent, img) => ({ id: id, crop: crop, type: type, name: name, symptoms: symptoms, causes: causes, fix: fix, products: products, prevent: prevent, img: img || '' });
+    const ASK = 'Email the shop with a photo for the right product.';
     return [
       P('pd-bph', 'Paddy', 'Pest', 'Brown plant hopper (BPH)', 'Round patches of plants turn yellow, then brown and dry out ("hopper burn"). Small brown insects crowd at the base of the stems, just above the water.',
         ['Too much urea makes plants soft and attracts hoppers', 'Dense planting with no gaps for air', 'Warm, humid weather and standing water'],
-        'Spray at the base of the plants, where the hoppers sit, as soon as you see them. Check the patch again after a week.', ['p1', 'p3'],
+        'Spray at the base of the plants, where the hoppers sit, as soon as you see them. Check the patch again after a week.', ['i2'],
         ['Leave a 30 cm walking gap every 2–3 m of planting', 'Split urea into 2–3 doses instead of one heavy dose', 'Drain the field for a few days when hoppers appear']),
-      P('pd-blast', 'Paddy', 'Disease', 'Rice blast', 'Spindle-shaped spots on leaves with grey centres and brown edges. At flowering, the neck of the panicle turns black and the panicle breaks or stays empty.',
+      P('pd-blast', 'Paddy', 'Disease', 'Rice blast', 'Spindle-shaped spots on leaves with grey centres and brown edges. At flowering, the neck and grains turn dark and the panicle breaks or stays empty.',
         ['A fungus that spreads in cool nights, heavy dew and cloudy weather', 'Too much nitrogen fertilizer', 'Infected seed or straw from the last crop'],
-        'Spray a blast fungicide when the first leaf spots appear, and again when the panicles come out.', ['p5'],
-        ['Use certified, treated seed of a tolerant variety', 'Do not overuse urea', 'Burn or remove infected straw after harvest']),
-      P('pd-weeds', 'Paddy', 'Weed', 'Weeds in paddy', 'Grasses (barnyard grass) and sedges grow fast between the paddy plants and look similar to young paddy. Paddy turns pale and tillers less.',
+        'Spray a systemic fungicide when the first leaf spots appear, and again when the panicles come out.', ['f3', 'f1'],
+        ['Use certified, treated seed of a tolerant variety', 'Do not overuse urea', 'Burn or remove infected straw after harvest'], 'images/d-paddy-grain.jpg'),
+      P('pd-sheath', 'Paddy', 'Disease', 'Sheath blight', 'Oval, grey-green patches with brown edges on the leaf sheaths near the water line. The patches join up and the plant lodges.',
+        ['A soil fungus that spreads in dense, wet crops', 'Too much nitrogen', 'Close spacing'],
+        'Spray a hexaconazole fungicide at the base of the plants at the first patches.', ['f1', 'f2', 'f3'],
+        ['Keep proper spacing', 'Split nitrogen into doses', 'Remove weeds on the bunds']),
+      P('pd-weeds', 'Paddy', 'Weed', 'Weeds in paddy', 'Grasses, sedges and broadleaf weeds grow fast between the paddy plants. Paddy turns pale and tillers less.',
         ['Weed seeds already in the soil', 'Poor puddling and levelling', 'Weeding done too late'],
-        'Spray a paddy-safe weedicide 15–25 days after transplanting, with the field drained.', ['p7'],
-        ['Puddle and level the field well', 'Keep a thin water layer in the first weeks', 'Remove weeds before they flower and drop seed']),
-      P('pd-nitrogen', 'Paddy', 'Deficiency', 'Nitrogen shortage', 'Older, lower leaves turn pale yellow first. Plants stay short with few tillers and look thin across the whole field.',
-        ['Too little nitrogen fertilizer, or given only once', 'Nitrogen washed away by heavy rain or flooding', 'Sandy or poor soil'],
+        'Use a pre-emergence weedicide soon after transplanting, and a broadleaf weedicide later if needed.', ['h4', 'h2'],
+        ['Puddle and level the field well', 'Keep a thin water layer in the first weeks', 'Remove weeds before they flower']),
+      P('pd-nitrogen', 'Paddy', 'Deficiency', 'Nitrogen shortage', 'Older, lower leaves turn pale yellow first. Plants stay short with few tillers.',
+        ['Too little nitrogen, or given only once', 'Nitrogen washed away by heavy rain or flooding'],
         'Top-dress nitrogen on moist soil, in split doses.', ['p8', 'p14'],
-        ['Split urea into 2–3 doses through the season', 'Get a soil test before the season', 'Do not apply urea into deep standing water']),
-      P('ct-pbw', 'Cotton', 'Pest', 'Pink bollworm', 'Flowers stay half-open like a rose ("rosette flowers"). Bolls have small holes, pink caterpillars feed inside, and the lint is stained and poor.',
-        ['Worms survive in old cotton stalks and seed from last season', 'Late sowing and a long crop season', 'Several cotton fields close together'],
-        'Spray when you find damaged flowers or bolls. Check bolls every week from flowering.', ['p2'],
-        ['Use pheromone traps to catch moths early', 'Remove and destroy old stalks after harvest', 'Sow on time and avoid a very long crop']),
-      P('ct-whitefly', 'Cotton', 'Pest', 'Whitefly', 'Tiny white insects fly up when you shake the plant. Leaves turn yellow and sticky, then black with mould. Whitefly also spreads leaf curl virus.',
-        ['Hot, dry weather', 'Too much nitrogen', 'Repeated sprays of the wrong insecticide, which kill the whitefly\u2019s natural enemies'],
-        'Spray under the leaves, where whiteflies sit. Neem works well early.', ['p1', 'p3'],
+        ['Split urea into 2–3 doses', 'Get a soil test before the season']),
+      P('ct-pbw', 'Cotton', 'Pest', 'Pink bollworm', 'Flowers stay half-open like a rose ("rosette flowers"). Bolls have small holes and pink caterpillars inside; the lint is stained.',
+        ['Worms survive in old cotton stalks and seed', 'Late sowing and a long crop season'],
+        'Spray when you find damaged flowers or bolls. Check bolls every week from flowering.', ['i2', 'i1'],
+        ['Use pheromone traps to catch moths early', 'Remove and destroy old stalks after harvest', 'Sow on time']),
+      P('ct-whitefly', 'Cotton', 'Pest', 'Whitefly', 'Tiny white insects fly up when you shake the plant. Leaves turn yellow and sticky, then black with mould.',
+        ['Hot, dry weather', 'Too much nitrogen', 'Too many sprays that kill the whitefly\u2019s natural enemies'],
+        'Spray under the leaves, where whiteflies sit.', ['i2'],
         ['Hang yellow sticky traps', 'Keep the field and bunds free of weeds', 'Do not spray more often than needed']),
       P('ct-jassid', 'Cotton', 'Pest', 'Jassids (leaf hoppers)', 'Leaf edges turn yellow, then red, and curl downwards. Small green insects walk sideways under the leaves.',
-        ['Warm, humid weather', 'Thin-leaved, non-hairy varieties', 'Too much nitrogen'],
-        'Spray under the leaves when you see 2–3 jassids per leaf.', ['p1', 'p3'],
-        ['Choose hairy-leaf varieties', 'Use balanced fertilizer', 'Check the crop every week in the first two months']),
-      P('ct-reddening', 'Cotton', 'Deficiency', 'Leaf reddening', 'Leaves turn red or bronze from the edges inwards, often when bolls are forming. Bolls stay small and open early.',
-        ['Low potash or magnesium in the soil', 'Water stress at boll formation', 'A heavy boll load drawing nutrients from the leaves'],
+        ['Warm, humid weather', 'Thin-leaved varieties', 'Too much nitrogen'],
+        'Spray under the leaves when you see 2–3 jassids per leaf.', ['i2'],
+        ['Choose hairy-leaf varieties', 'Check the crop every week in the first two months']),
+      P('ct-reddening', 'Cotton', 'Deficiency', 'Leaf reddening', 'Leaves turn red or bronze from the edges inwards when bolls are forming. Bolls stay small.',
+        ['Low potash or magnesium', 'Water stress at boll formation'],
         'Feed potash and balanced nutrients, and water on time.', ['p15', 'p10', 'p9'],
-        ['Give potash with the basal dose', 'Avoid water stress during flowering and boll set', 'Get a soil test']),
-      P('ct-weeds', 'Cotton', 'Weed', 'Weeds before sowing', 'Grass, broadleaf weeds and parthenium cover the field and bunds before sowing, taking water and food meant for the crop.',
-        ['Weed seeds from last season', 'Rain before sowing makes weeds sprout'],
-        'Clear the field and bunds before sowing. Never spray this weedicide on a standing crop.', ['p6'],
-        ['Plough and clean the field before sowing', 'Keep bunds clean through the year']),
-      P('ch-thrips', 'Chilli', 'Pest', 'Thrips', 'Leaves curl upwards like a boat and turn silvery. Flowers and small fruits drop. You see tiny, thin insects inside the curled leaves.',
+        ['Give potash with the basal dose', 'Avoid water stress during flowering']),
+      P('ch-thrips', 'Chilli', 'Pest', 'Thrips', 'Leaves curl upwards like a boat and turn silvery. Flowers and small fruits drop.',
         ['Dry, hot weather', 'Crowded planting', 'Too much nitrogen'],
-        'Spray on the top leaves and flowers when the first curling appears.', ['p1', 'p2', 'p3'],
-        ['Hang blue sticky traps', 'Do not over-fertilize with urea', 'Remove badly curled plants early']),
+        'Spray on the top leaves and flowers when the first curling appears.', ['i2'],
+        ['Hang blue sticky traps', 'Do not over-fertilize with urea']),
       P('ch-leafcurl', 'Chilli', 'Disease', 'Leaf curl virus', 'Leaves become small, wrinkled and curled. The plant stops growing and gives very few fruits.',
         ['A virus spread by whitefly and thrips', 'Infected seedlings from the nursery'],
-        'No medicine cures a virus. Pull out infected plants and control the whitefly and thrips that spread it.', ['p1', 'p3'],
-        ['Raise the nursery under a fine net', 'Buy healthy seedlings', 'Remove the first infected plants quickly']),
+        'No medicine cures a virus. Pull out infected plants and control the whitefly and thrips that spread it.', ['i2'],
+        ['Raise the nursery under a fine net', 'Remove the first infected plants quickly']),
       P('ch-fruitrot', 'Chilli', 'Disease', 'Fruit rot and dieback', 'Dark, sunken spots on ripe fruits. Branch tips dry out from the top downwards.',
         ['A fungus that spreads in rain and high humidity', 'Infected seed and plant waste'],
-        'Spray a protective fungicide at the first spots, and again after rains.', ['p4'],
-        ['Use healthy, treated seed', 'Remove and destroy rotten fruits', 'Avoid overhead watering']),
+        'Spray a systemic fungicide at the first spots, and again after rains.', ['f3', 'f1'],
+        ['Use healthy, treated seed', 'Remove and destroy rotten fruits']),
       P('ch-borer', 'Chilli', 'Pest', 'Fruit borer', 'Round holes in the fruits with droppings near them. Caterpillars feed inside the pods.',
-        ['Moths lay eggs on flowers and young fruits', 'Nearby cotton, tomato or other host crops'],
-        'Spray when you first see damaged fruits, and pick them off.', ['p2'],
+        ['Moths lay eggs on flowers and young fruits'],
+        'Spray when you first see damaged fruits, and pick them off.', ['i2', 'i1'],
         ['Use pheromone traps', 'Collect and destroy damaged fruits']),
       P('ch-flowerdrop', 'Chilli', 'Deficiency', 'Flower and fruit drop', 'Many flowers and small fruits fall off before setting, even without pests.',
-        ['Heat or water stress', 'Unbalanced nutrition, often too much nitrogen', 'Low boron or potash'],
-        'Give balanced nutrition and steady watering. A growth promoter can help flowers set.', ['p9', 'p14', 'g3', 'g1'],
-        ['Water regularly, especially at flowering', 'Do not overuse urea', 'Use a balanced fertilizer plan']),
-      P('mz-faw', 'Maize', 'Pest', 'Fall armyworm', 'Ragged holes in young leaves and wet, sawdust-like droppings in the whorl (the centre of the plant). Caterpillars hide deep in the whorl.',
-        ['Moths fly in from other fields', 'Late or staggered sowing', 'Maize grown season after season'],
-        'Act early, when damage first shows. Neem helps at the very start; for heavy attack, email the shop for the right product.', ['p3'],
-        ['Sow on time and at the same time as neighbours', 'Check the whorls twice a week in the first month', 'Use pheromone traps']),
+        ['Heat or water stress', 'Unbalanced nutrition', 'Low boron or potash'],
+        'Give balanced nutrition and steady watering. A flowering promoter can help flowers set.', ['gp2', 'gp1', 'p9'],
+        ['Water regularly, especially at flowering', 'Do not overuse urea']),
+      P('mz-faw', 'Maize', 'Pest', 'Fall armyworm', 'Ragged holes in young leaves and wet, sawdust-like droppings in the whorl (the centre of the plant).',
+        ['Moths fly in from other fields', 'Late or staggered sowing'],
+        'Act early, when damage first shows. ' + ASK, [],
+        ['Sow on time, at the same time as neighbours', 'Check the whorls twice a week in the first month', 'Use pheromone traps']),
+      P('mz-rust', 'Maize', 'Disease', 'Rust', 'Small orange-brown powdery spots on both sides of the leaves. Badly affected leaves turn yellow and dry.',
+        ['A fungus spread by wind', 'Cool, humid weather'],
+        'Spray a systemic fungicide when spots first appear on the lower leaves.', ['f3', 'f1'],
+        ['Grow tolerant hybrids', 'Avoid very late sowing'], 'images/d-rust.jpg'),
       P('mz-weeds', 'Maize', 'Weed', 'Weeds in maize', 'Grass and broadleaf weeds grow between the rows in the first month and slow the crop down.',
         ['Weed seeds in the soil', 'No weeding in the first 30 days'],
-        'Clear weeds before sowing; keep the first 30 days weed-free.', ['p6'],
+        'Control broadleaf weeds early; keep the first 30 days weed-free.', ['h2'],
         ['Clean the field before sowing', 'Do one hand weeding around 3–4 weeks']),
-      P('mz-nitrogen', 'Maize', 'Deficiency', 'Nitrogen shortage', 'Lower leaves turn yellow in a V shape, starting at the leaf tip and running along the middle vein. Cobs stay small.',
-        ['Too little nitrogen, or given only at sowing', 'Nitrogen washed away by heavy rain'],
+      P('mz-nitrogen', 'Maize', 'Deficiency', 'Nitrogen shortage', 'Lower leaves turn yellow in a V shape, starting at the tip along the middle vein. Cobs stay small.',
+        ['Too little nitrogen', 'Nitrogen washed away by heavy rain'],
         'Top-dress nitrogen at knee height and before tasselling.', ['p8', 'p14'],
-        ['Split nitrogen into 2–3 doses', 'Apply on moist soil']),
-      P('mz-potash', 'Maize', 'Deficiency', 'Potash shortage', 'Edges of the lower leaves turn yellow, then brown and dry ("scorched"). Stalks are weak and may fall over.',
-        ['Low potash in sandy or heavily cropped soil', 'No potash in the fertilizer plan'],
-        'Give potash early in the crop.', ['p15', 'p10'],
-        ['Include potash in the basal dose', 'Get a soil test']),
-      P('tm-earlyblight', 'Tomato', 'Disease', 'Early blight', 'Brown spots with rings, like a target, on the lower leaves, with a yellow edge. Leaves dry and fall from the bottom up.',
+        ['Split nitrogen into 2–3 doses']),
+      P('tm-earlyblight', 'Tomato', 'Disease', 'Early blight', 'Brown spots with rings, like a target, on the lower leaves, with yellow around them. Leaves dry from the bottom up.',
         ['A fungus in the soil and old plant waste', 'Warm, humid weather', 'Water splashing from soil onto leaves'],
-        'Remove spotted lower leaves and spray a protective fungicide.', ['p4'],
-        ['Rotate crops; do not grow tomato in the same spot every season', 'Mulch the soil', 'Water at the base, not over the leaves']),
+        'Remove spotted lower leaves and spray a fungicide.', ['f3'],
+        ['Rotate crops', 'Mulch the soil', 'Water at the base, not over the leaves'], 'images/d-tomato-blight.jpg'),
       P('tm-lateblight', 'Tomato', 'Disease', 'Late blight', 'Large, dark, water-soaked patches on leaves, with white growth underneath in damp weather. Fruits get brown, greasy patches.',
-        ['A fungus that spreads very fast in cool, wet, cloudy weather'],
-        'Spray quickly at the first sign; it can destroy a field in days.', ['p4'],
-        ['Give plants space for air', 'Avoid overhead watering', 'Remove infected plants']),
+        ['A fungus-like disease that spreads very fast in cool, wet, cloudy weather'],
+        'Act quickly at the first sign; it can destroy a field in days. ' + ASK, [],
+        ['Give plants space for air', 'Avoid overhead watering', 'Remove infected plants'], 'images/d-late-blight.jpg'),
       P('tm-borer', 'Tomato', 'Pest', 'Fruit borer', 'Round holes in the fruits, often near the stalk, with a caterpillar inside.',
         ['Moths lay eggs on flowers and young fruits'],
-        'Spray at flowering and early fruiting; pick off damaged fruits.', ['p2', 'p3'],
-        ['Use pheromone traps', 'Grow a few marigold plants around the field as a trap crop']),
+        'Spray at flowering and early fruiting; pick off damaged fruits.', ['i2'],
+        ['Use pheromone traps', 'Grow a few marigold plants around the field']),
       P('tm-ber', 'Tomato', 'Deficiency', 'Blossom end rot', 'A dark, sunken, leathery patch at the bottom of the fruit.',
-        ['Calcium not reaching the fruit, mostly because of uneven watering', 'Too much nitrogen'],
-        'Water evenly and feed calcium-rich nutrition.', ['p16'],
-        ['Water regularly; do not let soil dry out completely', 'Mulch to keep moisture steady']),
-      P('tm-whitefly', 'Tomato', 'Pest', 'Whitefly and leaf curl', 'Tiny white insects under the leaves. Leaves curl, turn yellow and the plant stops growing.',
-        ['Hot, dry weather', 'Whitefly spreads leaf curl virus'],
-        'Control whitefly early; pull out plants with curled leaves.', ['p1', 'p3'],
-        ['Use yellow sticky traps', 'Raise the nursery under net']),
+        ['Calcium not reaching the fruit, mostly because of uneven watering'],
+        'Water evenly and feed calcium-rich nutrition.', ['p16', 'gp3'],
+        ['Water regularly; do not let the soil dry out completely', 'Mulch to keep moisture steady']),
       P('gn-tikka', 'Groundnut', 'Disease', 'Tikka leaf spot', 'Brown or black spots on the leaves, often with a yellow ring. Leaves fall early and pods stay small.',
         ['A fungus that spreads in humid weather', 'Groundnut grown in the same field every season'],
-        'Spray a protective fungicide at the first spots, about 30 days after sowing.', ['p4'],
+        'Spray a fungicide at the first spots, about 30 days after sowing.', ['f1', 'f2', 'f3'],
         ['Rotate with other crops', 'Remove plant waste after harvest']),
       P('gn-leafminer', 'Groundnut', 'Pest', 'Leaf miner', 'Brown blotches on leaves; leaves fold and stick together with silk. From far away the field looks burnt.',
         ['Dry weather and long dry spells'],
-        'Spray at the first blotches.', ['p3', 'p1'],
+        'Spray at the first blotches.', ['i1', 'i2'],
         ['Sow on time', 'Use light traps at night']),
-      P('gn-aphids', 'Groundnut', 'Pest', 'Aphids', 'Clusters of small black insects on young shoots and flowers. Shoots curl and the plant looks weak.',
-        ['Dry weather', 'Too much nitrogen'],
-        'Spray on the shoots when colonies appear.', ['p1', 'p3'],
-        ['Do not over-fertilize with urea', 'Remove weeds that host aphids']),
+      P('gn-weeds', 'Groundnut', 'Weed', 'Weeds in groundnut', 'Grass and broadleaf weeds cover the young crop and compete for water.',
+        ['Weed seeds in the soil', 'No early weeding'],
+        'Use a pre-emergence weedicide after sowing, then a post-emergence one if needed.', ['h4', 'h1'],
+        ['Keep the first 40 days weed-free']),
       P('gn-pods', 'Groundnut', 'Deficiency', 'Poor pod filling', 'Many empty pods ("pops") or small, shrivelled kernels at harvest.',
-        ['Low calcium and potash where the pods form', 'Water stress at pegging and pod filling'],
-        'Feed potash and calcium-rich nutrition, and water at pegging.', ['p15', 'p10', 'g2'],
-        ['Apply gypsum at flowering', 'Do not let the soil dry out at pegging'])
+        ['Low calcium and potash where the pods form', 'Water stress at pegging'],
+        'Feed potash and calcium-rich nutrition, and water at pegging.', ['p15', 'p10', 'gp1'],
+        ['Apply gypsum at flowering', 'Do not let the soil dry out at pegging']),
+      P('td-podborer', 'Toor dal', 'Pest', 'Pod borer', 'Holes in pods and flowers; green caterpillars eat the seeds inside. Yield drops sharply.',
+        ['Moths lay eggs at flowering', 'Warm, cloudy weather'],
+        'Spray at flowering and again at pod formation.', ['i2', 'i1'],
+        ['Use pheromone traps', 'Shake plants over a sheet to check for caterpillars']),
+      P('td-wilt', 'Toor dal', 'Disease', 'Wilt', 'Plants dry up suddenly, often in patches. The inside of the stem turns brown-black.',
+        ['A soil fungus that stays for years', 'Same crop in the same field every year'],
+        'No spray cures wilt. Pull out wilted plants. ' + ASK, [],
+        ['Grow wilt-tolerant varieties', 'Rotate crops for 2–3 years']),
+      P('td-flowerdrop', 'Toor dal', 'Deficiency', 'Flower drop', 'Many flowers fall without forming pods.',
+        ['Water stress', 'Unbalanced nutrition'],
+        'A flowering promoter and balanced feeding help flowers set.', ['gp2', 'gp1'],
+        ['Irrigate at flowering if possible']),
+      P('td-weeds', 'Toor dal', 'Weed', 'Weeds in toor dal', 'Weeds crowd the young crop in the first 6 weeks.',
+        ['Slow early growth of toor dal'],
+        'Spray a pulse-safe weedicide early.', ['h1'],
+        ['Do one hand weeding at 3–4 weeks']),
+      P('jw-shootfly', 'Jowar', 'Pest', 'Shoot fly', 'The central shoot of young plants dries up ("dead heart") in the first month.',
+        ['Late sowing', 'Warm, humid weather'],
+        'Act early in the first 30 days. ' + ASK, [],
+        ['Sow early, with the first rains', 'Use a higher seed rate and thin later']),
+      P('jw-leafspot', 'Jowar', 'Disease', 'Leaf spot and blight', 'Red-brown spots and long streaks on the leaves and stalks; leaves dry early.',
+        ['A fungus that spreads in warm, humid weather', 'Infected plant waste'],
+        'Spray a systemic fungicide at the first spots.', ['f3', 'f1'],
+        ['Remove crop waste after harvest', 'Rotate crops'], 'images/d-sorghum-leafspot.jpg'),
+      P('jw-weeds', 'Jowar', 'Weed', 'Weeds in jowar', 'Broadleaf weeds grow fast between the rows in the first month.',
+        ['Weed seeds in the soil'],
+        'Control broadleaf weeds early.', ['h2'],
+        ['Keep the first 30 days weed-free']),
+      P('bj-downy', 'Bajra', 'Disease', 'Downy mildew (green ear)', 'Leaves turn yellow with white growth underneath; the ear turns into a leafy green mass with no grain.',
+        ['A soil- and seed-borne fungus', 'Humid weather'],
+        'Pull out infected plants early. ' + ASK, [],
+        ['Use treated seed of a resistant hybrid', 'Rotate crops']),
+      P('bj-rust', 'Bajra', 'Disease', 'Rust', 'Orange-brown powdery spots on the leaves; leaves dry early.',
+        ['A fungus spread by wind'],
+        'Spray a systemic fungicide at the first spots.', ['f3'],
+        ['Grow tolerant hybrids'], 'images/d-rust.jpg'),
+      P('bj-nitrogen', 'Bajra', 'Deficiency', 'Nitrogen shortage', 'Plants are pale and thin, with small ears.',
+        ['Poor, sandy soil', 'No top dressing'],
+        'Top-dress nitrogen about a month after sowing.', ['p8', 'p14'],
+        ['Split nitrogen into two doses']),
+      P('rg-blast', 'Ragi', 'Disease', 'Blast (neck and finger blast)', 'Eye-shaped spots on leaves; the neck and fingers of the ear turn black and dry.',
+        ['A fungus favoured by humid weather and heavy dew'],
+        'Spray a systemic fungicide at the first spots and at ear emergence.', ['f3'],
+        ['Use treated seed', 'Avoid too much nitrogen']),
+      P('rg-weeds', 'Ragi', 'Weed', 'Weeds in ragi', 'Weeds smother the slow-growing young ragi crop.',
+        ['Weed seeds in the soil'],
+        'Control broadleaf weeds early.', ['h2'],
+        ['Transplanting helps the crop stay ahead of weeds']),
+      P('rg-nitrogen', 'Ragi', 'Deficiency', 'Nitrogen shortage', 'Pale yellow plants with few tillers and small ears.',
+        ['Poor soil', 'No top dressing'],
+        'Top-dress nitrogen 3–4 weeks after planting.', ['p8', 'p14'],
+        ['Add farmyard manure before sowing']),
+      P('bg-ymv', 'Black gram', 'Disease', 'Yellow mosaic virus', 'Bright yellow patches mixed with green on the leaves. Plants give few, small pods.',
+        ['A virus spread by whitefly'],
+        'No medicine cures a virus. Remove infected plants and control the whitefly.', ['i2'],
+        ['Grow YMV-tolerant varieties', 'Hang yellow sticky traps']),
+      P('bg-mildew', 'Black gram', 'Disease', 'Powdery mildew', 'White powder on the leaves; leaves turn yellow and fall.',
+        ['A fungus favoured by dry days and cool nights'],
+        'Spray a hexaconazole fungicide at the first white patches.', ['f1', 'f2'],
+        ['Sow on time', 'Grow tolerant varieties']),
+      P('bg-weeds', 'Black gram', 'Weed', 'Weeds in black gram', 'Weeds crowd the young crop in the first month.',
+        ['Weed seeds in the soil'],
+        'Spray a pulse-safe weedicide early.', ['h1'],
+        ['Keep the first 30 days weed-free']),
+      P('gg-ymv', 'Green gram', 'Disease', 'Yellow mosaic virus', 'Yellow and green patches on the leaves; plants stay short with few pods.',
+        ['A virus spread by whitefly'],
+        'No medicine cures a virus. Remove infected plants and control the whitefly.', ['i2'],
+        ['Grow tolerant varieties', 'Hang yellow sticky traps']),
+      P('gg-mildew', 'Green gram', 'Disease', 'Powdery mildew', 'White powder on the leaves; leaves dry early.',
+        ['A fungus favoured by dry days and cool nights'],
+        'Spray a hexaconazole fungicide at the first white patches.', ['f1', 'f2'],
+        ['Sow on time']),
+      P('gg-podborer', 'Green gram', 'Pest', 'Pod borer', 'Holes in pods; caterpillars eat the seeds inside.',
+        ['Moths lay eggs at flowering'],
+        'Spray at flowering and pod formation.', ['i2'],
+        ['Use pheromone traps']),
+      P('bn-podborer', 'Bengal gram', 'Pest', 'Pod borer (Helicoverpa)', 'Round holes in pods with half-eaten seeds; green caterpillars on the plants.',
+        ['Moths lay eggs on flowers and young pods', 'Cloudy, warm weather'],
+        'Spray at flowering and when the first pods form.', ['i2', 'i1'],
+        ['Put bird perches (T-shaped sticks) in the field', 'Use pheromone traps']),
+      P('bn-wilt', 'Bengal gram', 'Disease', 'Wilt', 'Plants droop and dry up, often in patches; the inside of the root turns dark.',
+        ['A soil fungus', 'Same crop in the same field every year'],
+        'No spray cures wilt. Remove wilted plants. ' + ASK, [],
+        ['Use wilt-tolerant varieties', 'Rotate crops']),
+      P('bn-podset', 'Bengal gram', 'Deficiency', 'Poor pod set', 'Plenty of flowers but few pods form.',
+        ['Water stress', 'Unbalanced nutrition'],
+        'A flowering promoter and potash help pods set.', ['gp2', 'p15'],
+        ['One light irrigation at flowering if possible']),
+      P('cs-semilooper', 'Castor', 'Pest', 'Semilooper', 'Green caterpillars that move in loops eat the leaves, leaving only the veins.',
+        ['Warm, humid weather after rains'],
+        'Spray when you see caterpillars on young plants.', ['i1'],
+        ['Hand-pick caterpillars early', 'Encourage birds with perches']),
+      P('cs-greymold', 'Castor', 'Disease', 'Grey mould', 'The flower spikes and capsules get a grey, cottony growth and rot.',
+        ['Continuous rain and high humidity at flowering'],
+        'Remove infected spikes. ' + ASK, [],
+        ['Avoid very dense planting', 'Grow tolerant varieties']),
+      P('cs-wilt', 'Castor', 'Disease', 'Wilt', 'Plants droop and dry; the inside of the stem turns brown.',
+        ['A soil fungus'],
+        'No spray cures wilt. Remove wilted plants. ' + ASK, [],
+        ['Rotate crops', 'Use tolerant varieties']),
+      P('se-webber', 'Sesame', 'Pest', 'Leaf webber and capsule borer', 'Leaves at the top are webbed together; caterpillars bore into the capsules.',
+        ['Warm weather at flowering'],
+        'Spray at the first webbing.', ['i1', 'i2'],
+        ['Sow on time', 'Remove webbed tops early']),
+      P('se-phyllody', 'Sesame', 'Disease', 'Phyllody', 'Flowers turn into green leaf-like parts and no capsules form.',
+        ['Spread by leafhoppers'],
+        'Remove affected plants and control the leafhoppers that spread it.', ['i2'],
+        ['Sow on time', 'Remove the first affected plants']),
+      P('se-mildew', 'Sesame', 'Disease', 'Powdery mildew', 'White powder on the leaves; leaves fall early.',
+        ['Dry days and cool nights'],
+        'Spray a hexaconazole fungicide at the first white patches.', ['f1', 'f2'],
+        ['Sow on time']),
+      P('sf-headborer', 'Sunflower', 'Pest', 'Head borer', 'Caterpillars feed inside the flower head and eat the seeds.',
+        ['Moths lay eggs on the flower'],
+        'Spray at flowering.', ['i2'],
+        ['Use pheromone traps']),
+      P('sf-leafspot', 'Sunflower', 'Disease', 'Leaf spot (Alternaria)', 'Dark brown spots with rings on the leaves; leaves dry early.',
+        ['A fungus favoured by humid weather'],
+        'Spray a systemic fungicide at the first spots.', ['f3', 'f1'],
+        ['Rotate crops', 'Remove crop waste']),
+      P('sf-seedfill', 'Sunflower', 'Deficiency', 'Poor seed filling', 'Many empty or light seeds in the centre of the head.',
+        ['Low boron', 'Few bees at flowering', 'Water stress'],
+        'Feed balanced nutrition and a growth promoter at flowering.', ['gp1', 'p15'],
+        ['Keep bee boxes near the field', 'Irrigate at flowering']),
+      P('sc-borer', 'Sugarcane', 'Pest', 'Early shoot borer', 'The central shoot of young cane dries up ("dead heart") and pulls out easily.',
+        ['Hot, dry weather in the early months'],
+        'Act in the first 3 months. Spray or drench at the base of the shoots.', ['i1'],
+        ['Earth up the crop', 'Remove and destroy dead hearts']),
+      P('sc-termites', 'Sugarcane', 'Pest', 'Termites', 'Sets do not sprout or young canes dry up; termite tunnels in the soil and stems.',
+        ['Dry soil', 'Undecomposed farm waste'],
+        'Treat the soil and sets at planting.', ['i1'],
+        ['Use only well-rotted manure', 'Irrigate regularly']),
+      P('sc-weeds', 'Sugarcane', 'Weed', 'Weeds in sugarcane', 'Broadleaf weeds and sedges grow fast in the first 3 months.',
+        ['Wide spacing leaves open ground'],
+        'Control broadleaf weeds early.', ['h2'],
+        ['Intercrop or mulch with trash'])
     ];
   }
   blankAddr(phone) { return { name: '', phone: phone || '', village: '', mandal: '', district: 'Warangal', pincode: '', landmark: '' }; }
@@ -1455,7 +1610,8 @@ class Component extends DCLogic {
           return Object.assign({}, p, { name: f.name.trim(), brand: f.brand.trim(), cat: f.cat, crops: f.crops.slice(), sizes: sizes, kind: catChanged ? cm.kind : p.kind, color: catChanged ? cm.color : p.color });
         });
       } else {
-        const np = { id: 'p' + Date.now(), name: f.name.trim(), short: short, tech: '', brand: f.brand.trim(), cat: f.cat, kind: cm.kind, color: cm.color, rank: 0.5, isNew: true, crops: f.crops.slice(), pests: 'Email the shop for advice on this product.', dosage: 'Follow the dosage printed on the label, or email the shop.', sizes: sizes };
+        const catImg = (st.products.find(p => p.cat === f.cat && p.img) || {}).img || '';
+        const np = { img: catImg, id: 'p' + Date.now(), name: f.name.trim(), short: short, tech: '', brand: f.brand.trim(), cat: f.cat, kind: cm.kind, color: cm.color, rank: 0.5, isNew: true, crops: f.crops.slice(), pests: 'Email the shop for advice on this product.', dosage: 'Follow the dosage printed on the label, or email the shop.', sizes: sizes };
         products = [np].concat(st.products);
       }
       const cart = st.cart.filter(l => { const p = products.find(x => x.id === l.pid); return p && p.sizes[l.size]; });
@@ -1481,7 +1637,8 @@ class Component extends DCLogic {
     const ST = this.statuses();
     const PR = this.problems();
     const TYPE = { Pest: ['#FBE3DC', '#8A2A12'], Disease: ['#E3EEF7', '#1D4566'], Deficiency: ['#FFF1CC', '#6E4A00'], Weed: ['#ECE6F7', '#46357F'] };
-    const probRow = (x) => ({ id: x.id, name: x.name, crop: x.crop, type: x.type, tBg: TYPE[x.type][0], tFg: TYPE[x.type][1], short: x.symptoms.split('. ')[0].replace(/\.$/, '') + '.', open: () => self.openProblem(x.id) });
+    const cropImg = {}; crops.forEach(c => { cropImg[c.name] = c.img; });
+    const probRow = (x) => ({ img: x.img || cropImg[x.crop] || '', id: x.id, name: x.name, crop: x.crop, type: x.type, tBg: TYPE[x.type][0], tFg: TYPE[x.type][1], short: x.symptoms.split('. ')[0].replace(/\.$/, '') + '.', open: () => self.openProblem(x.id) });
     const PILL = this.pills();
     const scr = s.screen;
     const isAdminScr = scr === 'admin';
@@ -1522,7 +1679,7 @@ class Component extends DCLogic {
     if (pbx) {
       const fixP = pbx.products.map(id => pById[id]).filter(Boolean);
       const cm = crops.find(c => c.name === pbx.crop) || crops[0];
-      pb = { name: pbx.name, crop: pbx.crop, type: pbx.type, tBg: TYPE[pbx.type][0], tFg: TYPE[pbx.type][1], symptoms: pbx.symptoms, causes: pbx.causes, fix: pbx.fix, prevent: pbx.prevent,
+      pb = { img: pbx.img || cm.img || '', name: pbx.name, crop: pbx.crop, type: pbx.type, tBg: TYPE[pbx.type][0], tFg: TYPE[pbx.type][1], symptoms: pbx.symptoms, causes: pbx.causes, fix: pbx.fix, prevent: pbx.prevent,
         products: fixP.map(card), hasProducts: fixP.length > 0, noProducts: fixP.length === 0, cropColor: cm.color, cropD: cm.d,
         openCrop: () => self.openCrop(pbx.crop, 'problems'),
         askHelp: () => self.go('help', { helpCrop: pbx.crop, helpDesc: 'Looks like ' + pbx.name + '. ', helpSent: false, helpErr: '' }),
@@ -1536,7 +1693,7 @@ class Component extends DCLogic {
     const results = q ? P.filter(p => { const h = hay(p); return words.every(w => h.indexOf(w) >= 0); }).sort(byRank).map(card) : [];
 
     // home & categories
-    const catTiles = cats.map(c => ({ name: c.name, d: c.d, color: c.color, tint: c.color + '1A', countLabel: P.filter(p => p.cat === c.id).length + ' products', open: () => self.openListing({ title: c.name, cat: c.id }) }));
+    const catTiles = cats.map(c => { const top = P.filter(p => p.cat === c.id && p.img).sort((a, b) => a.rank - b.rank)[0]; return { name: c.name, img: top ? top.img : '', d: c.d, color: c.color, tint: c.color + '1A', countLabel: P.filter(p => p.cat === c.id).length + ' products', open: () => self.openListing({ title: c.name, cat: c.id }) }; });
     const cropTiles = crops.map(c => ({ name: c.name, d: c.d, color: c.color, tint: c.color + '1A', img: c.img || '', hasImg: !!c.img, noImg: !c.img, open: () => self.openCrop(c.name) }));
     const bestSellers = P.filter(p => !p.isNew).slice().sort(byRank).slice(0, 8).map(card);
     const trust = [
@@ -1561,6 +1718,7 @@ class Component extends DCLogic {
     const hasFilters = !!(L.brand || L.price || L.crop !== L.initCrop);
 
     // product detail
+    const cropImg2 = {}; crops.forEach(c => { cropImg2[c.name] = c.img; });
     const pdP = pById[s.pid];
     let pd = {};
     if (pdP) {
@@ -1571,7 +1729,11 @@ class Component extends DCLogic {
         name: pdP.name, brand: pdP.brand, tech: pdP.tech, img: pdP.img || '', kind: pdP.kind, color: pdP.color, short: pdP.short, view: s.pdView,
         price: money(z.price), mrp: money(z.mrp), hasOff: off > 0, off: off + '% OFF', save: 'Save ' + money(z.mrp - z.price),
         sizes: pdP.sizes.map((x, i) => ({ label: x.label, cls: i === zi ? 'on' : '', pressed: i === zi, pick: () => self.setState({ pdSize: i, pdQty: 1 }) })),
-        thumbs: [0, 1, 2].map(v => ({ view: v, n: v + 1, on: v === s.pdView, kind: pdP.kind, color: pdP.color, short: pdP.short, img: pdP.img || '', border: v === s.pdView ? 'var(--brandText)' : 'var(--line)', pick: () => self.setState({ pdView: v }) })),
+        mainSrc: '', mainFit: 'contain', mainZoom: 1,
+        thumbs: (function () {
+          const fieldImg = (pdP.crops[0] && cropImg2[pdP.crops[0]]) || pdP.img || '';
+          return [[pdP.img, 'contain', 1], [pdP.img, 'contain', 1.8], [fieldImg, 'cover', 1]].map((x, v) => ({ n: v + 1, on: v === s.pdView, src: x[0] || '', fit: x[1], zoom: x[2], border: v === s.pdView ? 'var(--brandText)' : 'var(--line)', pick: () => self.setState({ pdView: v }) }));
+        })(),
         qty: s.pdQty,
         stockNote: z.stock <= 0 ? 'Out of stock — email the shop' : (z.stock < 10 ? 'Only ' + z.stock + ' left' : 'In stock'),
         stockColor: z.stock <= 0 ? 'var(--danger)' : (z.stock < 10 ? 'var(--warnInk)' : 'var(--okInk)'),
@@ -1587,6 +1749,7 @@ class Component extends DCLogic {
         ].map(x => ({ title: x[1], body: x[2], open: !!open[x[0]], rot: open[x[0]] ? 180 : 0, toggle: () => self.setState(st => ({ pdOpen: Object.assign({}, st.pdOpen, { [x[0]]: !(st.pdOpen || {})[x[0]] }) })) }))
       };
     }
+    if (pdP && pd.thumbs) { const th = pd.thumbs[Math.min(s.pdView, 2)]; pd.mainSrc = th.src; pd.mainFit = th.fit; pd.mainZoom = th.zoom; }
     const pdStock = pdP ? pdP.sizes[Math.min(s.pdSize, pdP.sizes.length - 1)].stock : 0;
 
     // cart lines
@@ -1675,7 +1838,7 @@ class Component extends DCLogic {
       pf = {
         title: f.id ? 'Edit product' : 'Add product', name: f.name, brand: f.brand, cat: f.cat,
         kind: orig && orig.cat === f.cat ? orig.kind : cm.kind, color: orig && orig.cat === f.cat ? orig.color : cm.color,
-        short: (f.name.trim().split(' ')[0] || 'NEW').toUpperCase().slice(0, 8), img: orig && orig.img ? orig.img : '',
+        short: (f.name.trim().split(' ')[0] || 'NEW').toUpperCase().slice(0, 8), img: orig && orig.img ? orig.img : ((P.find(p => p.cat === f.cat && p.img) || {}).img || ''),
         onName: (e) => self.setPf('name', e.target.value), onBrand: (e) => self.setPf('brand', e.target.value), onCat: (e) => self.setPf('cat', e.target.value),
         cropChips: crops.map(c => { const on = f.crops.indexOf(c.name) >= 0; return { label: c.name, cls: on ? 'on' : '', pressed: on, pick: () => self.setPf('crops', on ? f.crops.filter(x => x !== c.name) : f.crops.concat([c.name])) }; }),
         sizes: f.sizes.map((z, i) => ({ n: i + 1, label: z.label, price: z.price, stock: z.stock, idL: 'kb-sz-l-' + i, idP: 'kb-sz-p-' + i, idS: 'kb-sz-s-' + i, canRemove: f.sizes.length > 1,
